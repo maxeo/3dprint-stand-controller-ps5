@@ -515,5 +515,12 @@
    }
   ]
  },
- "footer_html": "Creata il 25 ottobre 2026, rivista il 31 ottobre 2026. Guida offline: aprire questo file dalla cartella del progetto."
+ "footer_html": "Creata il 25 ottobre 2026, rivista il 31 ottobre 2026. Guida offline: aprire questo file dalla cartella del progetto.",
+ "accessories": {
+  "file": "dati/accessori.json",
+  "label": "Accessori",
+  "attach": "P02",
+  "color": "#41454c",
+  "tip": "Controller, cuffie, penne, telecomando e custodia FreeBuds: solo per vedere gli ingombri"
+ }
 }

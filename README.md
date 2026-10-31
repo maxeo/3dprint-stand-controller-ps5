@@ -17,7 +17,7 @@ Stand da scrivania ricavato dal "Dual PS5 Controller stand": un controller sul b
 - `blender/Stand_Controller_PS5.blend`: assieme (collezione `PEZZI_MONTATI`), originali (`ORIGINALE`, nascosta) e accessori di riferimento (`RIFERIMENTI`: DualSense, custodia FreeBuds 3, cinque penne, cuffie d'esempio, telecomando)
 - `blender/costruisci.py`: genera .blend, STL e `dati/geometria.json` dagli originali (anche come testo nel .blend)
 - `blender/accessori.py`: forme semplificate degli accessori, solo per vedere gli ingombri; il controller è appoggiato alla quota in cui tocca il braccio
-- `dati/`: `guida_spec.json` (sorgente della guida), `geometria.json` (ingombri, volumi, giochi, mesh chiuse), `accessori.json` (mesh degli accessori per la guida) e `applica_accessori_guida.js` (aggiunge alla guida il pulsante Accessori)
+- `dati/`: `guida_spec.json` (sorgente della guida), `geometria.json` (ingombri, volumi, giochi, mesh chiuse), `accessori.json` (mesh degli accessori, lette dalla voce `accessories` dello spec: riga Accessori nella legenda delle parti)
 - `originale/`: i due 3mf scaricati, le loro mesh in STL, l'anteprima e `riferimento_portapenne_voronoi.stl`, il vaso a Voronoi da cui viene lo stile del portapenne (semplificato da 5,8 milioni a 29 000 triangoli)
 
 Rigenerare i pezzi e la guida:
@@ -25,7 +25,6 @@ Rigenerare i pezzi e la guida:
 ```
 blender -b --factory-startup --python blender/costruisci.py
 python ~/.claude/skills/guida-stampa-3d/scripts/build_guide.py dati/guida_spec.json
-node dati/applica_accessori_guida.js
 ```
 
 ## Note

@@ -625,7 +625,7 @@ with open(os.path.join(ROOT, "dati", "geometria.json"), "w", encoding="utf-8") a
 print("DISTANZE", geo["giochi_mm"])
 
 # accessori per la guida (pulsante "Accessori" nella vista 3D): una mesh per oggetto e materiale,
-# in coordinate di montaggio; li inietta dati/applica_accessori_guida.js dopo build_guide.py
+# in coordinate di montaggio; li legge build_guide.py dalla voce "accessories" di guida_spec.json
 ACC_NAMES = {"ACC_DualSense": "Controller DualSense", "ACC_Cuffie_esempio": "Cuffie",
              "RIF_Telecomando": "Telecomando", "RIF_FreeBuds3_custodia": "Custodia FreeBuds 3"}
 acc_out = []
