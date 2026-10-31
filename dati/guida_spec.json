@@ -8,8 +8,8 @@
  },
  "header": {
   "eyebrow": "Stand Controller PS5 · controller, cuffie, penne, telecomando e FreeBuds 3",
-  "h1": "Un controller, una vite, una culla.",
-  "intro_html": "<b>Il supporto per due controller PS5 diventa uno stand da scrivania.</b> Il braccio basso non c'è più: al suo posto un portapenne a celle di Voronoi, con il fondo filettato che si avvita dentro la base. Dietro il montante, incastrata nella base, una culla tiene in piedi la custodia delle <b>HUAWEI FreeBuds 3</b>. Su un fianco del montante, a scelta, si aggancia un porta-telecomando che scorre in una guida a coda di rondine. Il braccio alto per il controller e il gancio per le cuffie restano quelli dell'originale; il montante ora è fissato alla base con due viti da sotto.",
+  "h1": "Un controller, una vite, due moduli.",
+  "intro_html": "<b>Il supporto per due controller PS5 diventa uno stand da scrivania.</b> Il braccio basso non c'è più: al suo posto un portapenne a celle di Voronoi, con il fondo filettato che si avvita dentro la base. Sui due fianchi del montante scorrono, in una guida a coda di rondine, due moduli appoggiati alla base: da una parte il porta-telecomando, dall'altra la culla della custodia delle <b>HUAWEI FreeBuds 3</b>. Dietro il montante resta libero lo spazio per le cuffie appese al gancio. Il braccio alto per il controller e il gancio restano quelli dell'originale; il montante è fissato alla base con due viti da sotto.",
   "facts": [
    {
     "value": "Ø190 × 252 mm",
@@ -33,8 +33,8 @@
   "yaw": 2.45,
   "pitch": 0.38
  },
- "caption": "Vista dal davanti. Il controller va sul braccio in alto, la custodia delle FreeBuds nella culla dietro il montante.",
- "model_note_html": "<span class='badge'>Quote del modello</span><p>Basamento Ø190 mm (l'originale è Ø180), montante alto 248,8 mm e largo 68,6 mm come l'originale. Portapenne a botte Ø45–48 × 90 mm, vano profondo 80 mm, parete forata a celle di Voronoi. Culla per una custodia Ø60,9 × 21,8 mm (scheda Huawei): tasca Ø62 × 23 mm. Porta-telecomando 42,5 × 43,8 × 60,2 mm per un telecomando 37,5 × 14,3 × 150,7 mm, inclinato di 20° verso l'esterno.</p>",
+ "caption": "Vista dal davanti. Il controller va sul braccio in alto, i due moduli sui fianchi del montante.",
+ "model_note_html": "<span class='badge'>Quote del modello</span><p>Basamento Ø190 mm (l'originale è Ø180), montante alto 248,8 mm e largo 68,6 mm come l'originale. Portapenne a botte Ø45–48 × 90 mm, vano profondo 80 mm, parete forata a celle di Voronoi. Porta-telecomando 42,5 × 43,8 × 62 mm per un telecomando 37,5 × 14,3 × 150,7 mm, inclinato di 20° verso l'esterno. Porta-FreeBuds 69 × 32,8 × 34 mm per una custodia Ø60,9 × 21,8 mm (scheda Huawei): tasca Ø62 × 23 mm.</p>",
  "groups": {
   "Basamento": {
    "color": "#4f8f7a"
@@ -61,7 +61,7 @@
    "print": "base",
    "mode": "mesh",
    "max_triangles": 14000,
-   "note_html": "<p>La base originale allargata da Ø180 a Ø190 mm (spessa 8 mm; sede del tenone 33,2 × 68,9 × 5,3 mm, cioè 0,15 mm di gioco per lato e 0,3 mm in più di profondità) con due fori svasati per le viti sotto il piede del montante e in più, stampate in un pezzo: davanti la madrevite incassata Ø41,8 profonda 6 mm in cui si avvita il portapenne (sotto restano 2 mm di fondo), dietro la sede della culla FreeBuds, 24,8 × 65,2 mm e profonda 4 mm (sotto restano 4 mm).</p>"
+   "note_html": "<p>La base originale allargata da Ø180 a Ø190 mm, spessa 8 mm. La sede del tenone è 29,1 × 64,8 × 5,3 mm: 0,1 mm di gioco per lato e 0,3 mm in più di profondità, e resta tutta sotto il piede del montante, quindi non si vede. Due fori svasati per le viti sotto il piede e, davanti, la madrevite incassata Ø41,8 profonda 6 mm in cui si avvita il portapenne (sotto restano 2 mm di fondo). Il resto del piano è liscio: la sede della vecchia culla non c'è più.</p>"
   },
   {
    "id": "P02",
@@ -102,7 +102,7 @@
      251.78
     ]
    ],
-   "note_html": "<p>Il supporto originale senza il braccio basso: il taglio segue la linea del montante fra i due tratti rimasti. Il tenone in fondo (32,9 × 68,6 × 5 mm) entra nella sede della base; davanti al tenone, nel piede pieno, due fori guida Ø3,3 profondi 16 mm per le viti. Su ciascun fianco una guida a coda di rondine per il porta-telecomando: larga 10 mm in faccia e 14,6 mm sul fondo, profonda 4 mm, a 17 mm dal bordo anteriore del tenone (X −17). In basso è chiusa a 18 mm dalla base e fa da battuta; in alto esce dal bordo anteriore del montante, fra 105 e 140 mm.</p>"
+   "note_html": "<p>Il supporto originale senza il braccio basso: il taglio segue la linea del montante fra i due tratti rimasti. Il tenone in fondo è ristretto di 2 mm per lato rispetto all'originale (28,9 × 64,6 × 5 mm): la spalla del piede appoggia sulla base tutto attorno e copre i bordi della sede. Sul fianco che in stampa sta sul piatto il gradino del tenone è a 45°, così non c'è sbalzo. Davanti al tenone, nel piede pieno, due fori guida Ø3,3 profondi 16 mm per le viti. Su ciascun fianco una guida a coda di rondine per i moduli: larga 10 mm in faccia e 14,6 mm sul fondo, profonda 4 mm, a X −17. In basso è chiusa a 18 mm dalla base; in alto esce dal bordo anteriore del montante, fra 105 e 140 mm.</p>"
   },
   {
    "id": "P03",
@@ -146,47 +146,47 @@
      74.28
     ],
     [
-     11.0,
-     71.16
+     8.0,
+     70.0
     ]
    ],
-   "note_html": "<p>Una tasca per il telecomando (39 × 15,3 mm dentro, 0,5 mm di gioco per lato, profonda 55 mm) inclinata di 20° verso l'esterno, unita a una piastra da 3 mm che appoggia sul fianco del montante. Dietro la piastra c'è la lingua a coda di rondine, lunga 50 mm, con 0,2 mm di gioco per lato e sul fondo. Il fondo del modulo resta 3 mm sopra la base: il peso lo porta la battuta in fondo alla guida. È simmetrico: girato di 180° va sull'altro fianco.</p>"
+   "note_html": "<p>Una tasca per il telecomando (39 × 15,3 mm dentro, 0,5 mm di gioco per lato, profonda 55 mm) inclinata di 20° verso l'esterno, unita a una piastra da 3 mm che appoggia sul fianco del montante. Dietro la piastra c'è la lingua a coda di rondine, lunga 49,5 mm, con 0,2 mm di gioco per lato e sul fondo. Il modulo appoggia sulla base; la lingua si ferma 0,5 mm sopra la battuta in fondo alla guida, così il peso lo porta il piano. Va sul fianco +Y; sull'altro c'è il porta-FreeBuds.</p>"
   },
   {
    "id": "P05",
-   "label": "Culla FreeBuds",
+   "label": "Porta-FreeBuds",
    "group": "Culla",
-   "file": "stl/P05_Culla_FreeBuds.stl",
+   "file": "stl/P05_Porta_FreeBuds.stl",
    "print": "culla",
    "mode": "mesh",
    "max_triangles": 6000,
    "assembled_bounds": [
     [
-     31.5,
-     60.1
+     -51.5,
+     17.5
     ],
     [
-     -34.5,
-     34.5
+     -63.3,
+     -30.5
     ],
     [
-     4.3,
+     8.0,
      42.0
     ]
    ],
-   "note_html": "<p>La culla della custodia FreeBuds 3, alta 34 mm sopra la base, con un intaglio a U su entrambe le sponde. Sotto ha un tacco 24,6 × 65 × 3,7 mm, rientrato di 2 mm dal bordo, che entra nella sede della base con 0,1 mm di gioco per lato: si incastra a mano e si toglie tirandola in alto.</p>"
+   "note_html": "<p>Una culla per la custodia delle FreeBuds 3, in piedi con le facce parallele al montante: tasca Ø62 × 23 mm con il fondo 2 mm sopra la base, alta 34 mm, sponda esterna da 2,8 mm con un intaglio a U (raggio 17 mm) che lascia la custodia in vista. Il lato verso il montante è una piastra da 3 mm con dietro la lingua a coda di rondine (0,2 mm di gioco), lunga 23,5 mm. Appoggia sulla base, sul fianco −Y, dalla parte opposta al telecomando.</p>"
   }
  ],
  "steps_section": {
   "eyebrow": "01 / Montaggio",
-  "h2": "Infila, fissa, avvita, incastra, aggancia, appoggia.",
-  "intro_html": "Davanti è il lato del portapenne e del controller; dietro c'è la culla delle FreeBuds. Serve un cacciavite a croce e due viti autofilettanti a testa svasata 4 × 20 mm; niente colla. Il portapenne si avvita a mano, la culla si incastra e il porta-telecomando scorre nella guida senza attrezzi."
+  "h2": "Infila, fissa, avvita, aggancia, appoggia.",
+  "intro_html": "Davanti è il lato del portapenne e del controller; dietro, sotto il gancio, restano libere le cuffie. Serve un cacciavite a croce e due viti autofilettanti a testa svasata 4 × 20 mm; niente colla. Il portapenne si avvita a mano e i due moduli scorrono nelle guide dei fianchi senza attrezzi."
  },
  "steps": [
   {
    "title": "Infila il montante nel basamento",
    "short": "tenone nella sede · dall'alto",
-   "text": "Tieni il montante con il braccio verso la madrevite e il gancio delle cuffie verso la culla. Infila il tenone nella sede rettangolare della base fino in battuta: la spalla del montante appoggia sul piano della base. La sede ha 0,15 mm di gioco per lato, quindi entra a mano; il fissaggio lo fanno le viti del passaggio dopo.",
+   "text": "Tieni il montante con il braccio verso la madrevite e il gancio delle cuffie verso il retro. Infila il tenone nella sede rettangolare della base fino in battuta: la spalla del montante appoggia sul piano tutto attorno e copre la sede. Il gioco è di 0,1 mm per lato: se è duro, passa lo spigolo basso del tenone con un taglierino. Il fissaggio lo fanno le viti del passaggio dopo.",
    "parts": [
     "P01",
     "P02"
@@ -242,11 +242,11 @@
    "travel": 40
   },
   {
-   "title": "Incastra la culla delle FreeBuds",
-   "short": "tacco nella sede · dietro il montante",
-   "text": "Appoggia la culla dietro il montante, con l'intaglio a U sui due fianchi, e premi il tacco nella sede della base finché la culla appoggia sul piano. Entra a mano con 0,1 mm di gioco per lato; per toglierla tirala in alto. Fra la culla e il montante restano 2 mm.",
+   "title": "Aggancia il porta-FreeBuds",
+   "short": "dall'alto nella guida · fianco −Y",
+   "text": "Sul fianco opposto a quello del telecomando, porta la lingua dietro la culla sopra la guida, dove esce dal bordo anteriore del montante (fra 10 e 14 cm di altezza), con l'intaglio a U verso l'esterno, e falla scendere lungo la guida finché la culla appoggia sulla base. Se il controller è già sul braccio, toglilo prima.",
    "parts": [
-    "P01",
+    "P02",
     "P05"
    ],
    "built": [
@@ -263,12 +263,12 @@
     0,
     1
    ],
-   "travel": 40
+   "travel": 120
   },
   {
    "title": "Aggancia il porta-telecomando",
-   "short": "dall'alto nella guida · fianco a scelta",
-   "text": "Scegli il fianco: le guide sono due e il modulo è lo stesso, girato di 180°. Se il controller è già sul braccio, toglilo. Porta la lingua dietro la piastra sopra la guida, dove esce dal bordo anteriore del montante (fra 10 e 14 cm di altezza), con la tasca verso l'esterno, e falla scendere lungo la guida fino in battuta. Il modulo resta 3 mm sopra la base. Infila il telecomando con i tasti in alto: si appoggia inclinato di 20° e la cima passa 2 cm fuori dal controller.",
+   "short": "dall'alto nella guida · fianco +Y",
+   "text": "Sull'altro fianco fai lo stesso con il porta-telecomando: lingua dall'alto, dove la guida esce dal bordo anteriore del montante, tasca verso l'esterno, giù finché appoggia sulla base. Infila il telecomando con i tasti in alto: si appoggia inclinato di 20° e la cima passa 2 cm fuori dal controller.",
    "parts": [
     "P02",
     "P04"
@@ -292,8 +292,8 @@
   },
   {
    "title": "Metti la custodia nella culla",
-   "short": "in piedi · coperchio in alto",
-   "text": "Infila la custodia delle FreeBuds 3 in piedi nella culla dietro il montante, con il coperchio in alto e le facce rivolte avanti e indietro. Resta 0,55 mm di gioco attorno e 0,6 mm per lato in spessore. Per toglierla spingila con un dito attraverso l'intaglio a U. Il controller va sul braccio in alto e le cuffie sul gancio, come nell'originale.",
+   "short": "in piedi · facce verso il montante",
+   "text": "Infila la custodia delle FreeBuds 3 in piedi nel porta-FreeBuds, con il coperchio in alto e le facce parallele al montante. Restano 0,55 mm di gioco attorno e 0,6 mm per lato in spessore; la metà alta della custodia sporge e si prende con due dita. Il controller va sul braccio in alto e le cuffie sul gancio: dietro il montante non c'è più niente sotto.",
    "parts": [
     "P01",
     "P02",
@@ -317,16 +317,16 @@
    {
     "title": "Stand · vista di lato",
     "columns": 5,
-    "top_label": "Davanti",
-    "bottom_label": "Dietro",
+    "top_label": "Fianco +Y",
+    "bottom_label": "Fianco −Y",
     "ids": [
+     "P04",
      "P03",
      "P02",
-     "P04",
-     "P05",
-     "P01"
+     "P01",
+     "P05"
     ],
-    "note_html": "P03 sta davanti, avvitato dentro P01. P02 si infila al centro di P01 ed è fissato con due viti da sotto. P05, la culla, è incastrata dietro, nella sede di P01. P04 scorre in una delle due guide sui fianchi di P02."
+    "note_html": "P03 sta davanti, avvitato dentro P01. P02 si infila al centro di P01 ed è fissato con due viti da sotto. P04 e P05 scorrono nelle guide sui due fianchi di P02 e appoggiano su P01."
    }
   ]
  },
@@ -360,7 +360,7 @@
       "190 × 190 × 8 mm"
      ]
     ],
-    "why": "Stampata piatta, la madrevite e la sede della culla sono aperte verso l'alto: niente ponti né sbalzi, e il passo da 2,5 mm è ben definito anche a 0,20 mm di strato. 3 pareti al posto di 2 attorno alla madrevite e sotto il suo fondo da 2 mm. I fori svasati per le viti sono sul lato del piatto: la svasatura a 45° si stampa senza supporti.",
+    "why": "Stampata piatta, la madrevite e la sede del tenone sono aperte verso l'alto: niente ponti né sbalzi, e il passo da 2,5 mm è ben definito anche a 0,20 mm di strato. 3 pareti al posto di 2 attorno alla madrevite e sotto il suo fondo da 2 mm. I fori svasati per le viti sono sul lato del piatto: la svasatura a 45° si stampa senza supporti.",
     "summary": "piatta · 3 pareti · senza supporti"
    },
    {
@@ -388,7 +388,7 @@
       "145,2 × 248,8 × 68,6 mm"
      ]
     ],
-    "why": "Sdraiato, il montante è un profilo estruso: nessuno sbalzo e strati lungo tutta la lunghezza, quindi niente punti deboli quando il controller carica il braccio. 4 pareti al posto di 2 perché attorno ai fori guida delle viti ci sia 1,7 mm di plastica piena in cui la vite fa il filetto. I fori guida vengono orizzontali, quindi un po' ovali in alto: alla vite autofilettante non dà fastidio. I 248,8 mm stanno appena nel piatto da 250: mettilo in diagonale per avere margine per il brim. Le guide del telecomando stanno sulle due facce grandi: sul lato del piatto il fondo della guida è un ponte di 14,6 mm, sul lato in alto i fianchi a coda di rondine sporgono di 30°; nessuna delle due chiede supporti.",
+    "why": "Sdraiato, il montante è un profilo estruso: nessuno sbalzo e strati lungo tutta la lunghezza, quindi niente punti deboli quando il controller carica il braccio. 4 pareti al posto di 2 perché attorno ai fori guida delle viti ci sia 1,7 mm di plastica piena in cui la vite fa il filetto. I fori guida vengono orizzontali, quindi un po' ovali in alto: alla vite autofilettante non dà fastidio. I 248,8 mm stanno appena nel piatto da 250: mettilo in diagonale per avere margine per il brim. Le guide del telecomando stanno sulle due facce grandi: sul lato del piatto il fondo della guida è un ponte di 14,6 mm, sul lato in alto i fianchi a coda di rondine sporgono di 30°; nessuna delle due chiede supporti. Il tenone ristretto sporge di 5 mm dal fondo del montante: sul lato del piatto il gradino è a 45°, dall'altro è sopra, quindi niente sbalzi.",
     "summary": "sdraiato · 4 pareti · in diagonale sul piatto"
    },
    {
@@ -441,7 +441,7 @@
      ],
      [
       "Ingombro",
-      "42,5 × 43,8 × 60,2 mm"
+      "42,5 × 43,8 × 62 mm"
      ]
     ],
     "why": "In piedi la lingua a coda di rondine è un profilo verticale: i fianchi a 60° escono lisci e la misura dipende solo dalla precisione in XY. La tasca è inclinata di 20°, uno sbalzo che si stampa senza supporti, e sotto il fondo inclinato il pezzo è pieno fino al piatto. 3 pareti perché la lingua, larga 9,6 mm al collo, sia tutta plastica piena.",
@@ -449,11 +449,11 @@
    },
    {
     "key": "culla",
-    "title": "P05 · culla FreeBuds",
+    "title": "P05 · porta-FreeBuds",
     "rows": [
      [
       "Orientamento",
-      "in piedi, tacco sul piatto"
+      "in piedi, fondo piatto sul piatto"
      ],
      [
       "Pareti",
@@ -469,18 +469,18 @@
      ],
      [
       "Ingombro",
-      "28,6 × 69 × 37,7 mm"
+      "69 × 32,8 × 34 mm"
      ]
     ],
-    "why": "In piedi la tasca cilindrica si stampa come un arco aperto in alto, senza ponti. Sopra il tacco la spalla sporge di 2 mm in orizzontale: è uno sbalzo corto, che si stampa senza supporti. Il tacco sul piatto esce un po' allargato dal primo strato: se non entra nella sede, attiva la compensazione dell'effetto zampa d'elefante o passa lo spigolo con un taglierino.",
-    "summary": "in piedi · tacco sul piatto · senza supporti"
+    "why": "In piedi la tasca cilindrica si stampa come un arco aperto in alto, senza ponti, e la lingua a coda di rondine è un profilo verticale come quella del porta-telecomando. 3 pareti perché la lingua sia tutta plastica piena.",
+    "summary": "in piedi · 3 pareti · senza supporti"
    }
   ],
-  "note_html": "Il filetto ha 0,4 mm di gioco sul raggio, pensato per il PETG su un diametro grande. Se è troppo duro o troppo lasco cambia <code>TH_GAP</code> in <code>blender/costruisci.py</code> e rigenera: conviene provarlo prima stampando solo i primi 10 mm della base e del portapenne. Lo stesso per la coda di rondine: 0,2 mm di gioco per lato (<code>DT_GAP</code>). Se scorre dura, ripassa i fianchi della lingua con carta vetrata prima di cambiare il modello."
+  "note_html": "Il filetto ha 0,4 mm di gioco sul raggio, pensato per il PETG su un diametro grande. Se è troppo duro o troppo lasco cambia <code>TH_GAP</code> in <code>blender/costruisci.py</code> e rigenera: conviene provarlo prima stampando solo i primi 10 mm della base e del portapenne. La sede del tenone ha 0,1 mm di gioco per lato (<code>SLOT_GAP</code>). Lo stesso per la coda di rondine: 0,2 mm di gioco per lato (<code>DT_GAP</code>). Se scorre dura, ripassa i fianchi della lingua con carta vetrata prima di cambiare il modello."
  },
  "notes": {
   "eyebrow": "04 / Giunti",
-  "h2": "Una vite, due viti, una guida, una culla.",
+  "h2": "Una vite, due viti, due guide.",
   "nav": "Giunti",
   "cards": [
    {
@@ -489,15 +489,15 @@
    },
    {
     "title": "Montante e base: perché le viti",
-    "html": "<p>Con il solo incastro il montante tiene finché il peso lo schiaccia sulla base. Il piede appoggia su 60 mm in profondità (da X −31,2 a +28,6), e con le sole cuffie appese (circa 285 g, senza controller) il peso cade a X 47 mm, 19 mm dietro il bordo: il davanti tende ad alzarsi. Una mano che spinge 10 N sul gancio fa 0,79 N·m. Il tenone, profondo solo 5 mm, regge quella rotazione solo se non ha gioco: ogni 0,1 mm di gioco lascia alzare il davanti di 1,2 mm. E se si solleva lo stand dal montante, la base resta attaccata solo per attrito.</p><p>Le due viti stanno davanti al tenone, a X −24 e Y ±20 mm, dove la base è piena per tutti gli 8 mm e il piede del montante è pieno: 5,3 mm di plastica davanti al foro guida, 12,5 mm di lato, 3,1 mm fra la svasatura e la sede. Lavorano a 52 mm dal bordo posteriore, quindi con 10 N sul gancio tirano circa 8 N ciascuna. Il tenone resta a fare da guida e da spina contro gli spostamenti.</p><svg viewBox='0 0 420 210' role='img' aria-label='Sezione del fissaggio fra base e montante, quote in mm' style='width:100%;height:auto'><rect width='420' height='210' fill='#fff'/><path d='M30 120 L150 120 L150 160 L200 160 L200 120 L380 120 L380 200 L30 200 Z' fill='#cfe3dc'/><path d='M70 20 L70 120 L152 120 L152 158 L198 158 L198 120 L330 120 C300 80 260 40 230 20 Z' fill='#d3d8e8'/><rect x='96' y='40' width='16' height='80' fill='#fff' stroke='#5b6b9a'/><path d='M98 200 L98 130 L110 130 L110 200' fill='none' stroke='#1b1f27' stroke-width='2'/><path d='M88 200 L120 200 L110 186 L98 186 Z' fill='#9aa3ad'/><path d='M100 130 L100 60 L108 60 L108 130 Z' fill='#9aa3ad'/><text x='300' y='192' font-size='12' fill='#1b1f27' font-weight='700'>P01 · 8 mm</text><text x='232' y='60' font-size='12' fill='#1b1f27' font-weight='700'>P02 · piede</text><text x='120' y='70' font-size='11' fill='#1b1f27'>foro guida Ø3,3 × 16</text><text x='124' y='186' font-size='11' fill='#1b1f27'>vite 4 × 20 svasata</text><text x='206' y='150' font-size='11' fill='#1b1f27'>tenone 5 mm · gioco 0,15</text></svg>"
+    "html": "<p>Con il solo incastro il montante tiene finché il peso lo schiaccia sulla base. Il piede appoggia su 60 mm in profondità (da X −31,2 a +28,6), e con le sole cuffie appese (circa 285 g, senza controller) il peso cade a X 47 mm, 19 mm dietro il bordo: il davanti tende ad alzarsi. Una mano che spinge 10 N sul gancio fa 0,79 N·m. Il tenone, profondo solo 5 mm, regge quella rotazione solo se non ha gioco: ogni 0,1 mm di gioco lascia alzare il davanti di 1,2 mm. E se si solleva lo stand dal montante, la base resta attaccata solo per attrito.</p><p>Le due viti stanno davanti al tenone, a X −24 e Y ±20 mm, dove la base è piena per tutti gli 8 mm e il piede del montante è pieno: 5,3 mm di plastica davanti al foro guida, 12,5 mm di lato, 3,1 mm fra la svasatura e la sede. Lavorano a 52 mm dal bordo posteriore, quindi con 10 N sul gancio tirano circa 8 N ciascuna. Il tenone resta a fare da guida e da spina contro gli spostamenti. È 2 mm più stretto del montante su ogni lato, così la spalla copre i bordi della sede e fra piede e base non si vede nessuna fessura.</p><svg viewBox='0 0 420 210' role='img' aria-label='Sezione del fissaggio fra base e montante, quote in mm' style='width:100%;height:auto'><rect width='420' height='210' fill='#fff'/><path d='M30 120 L150 120 L150 160 L200 160 L200 120 L380 120 L380 200 L30 200 Z' fill='#cfe3dc'/><path d='M70 20 L70 120 L152 120 L152 158 L198 158 L198 120 L330 120 C300 80 260 40 230 20 Z' fill='#d3d8e8'/><rect x='96' y='40' width='16' height='80' fill='#fff' stroke='#5b6b9a'/><path d='M98 200 L98 130 L110 130 L110 200' fill='none' stroke='#1b1f27' stroke-width='2'/><path d='M88 200 L120 200 L110 186 L98 186 Z' fill='#9aa3ad'/><path d='M100 130 L100 60 L108 60 L108 130 Z' fill='#9aa3ad'/><text x='300' y='192' font-size='12' fill='#1b1f27' font-weight='700'>P01 · 8 mm</text><text x='232' y='60' font-size='12' fill='#1b1f27' font-weight='700'>P02 · piede</text><text x='120' y='70' font-size='11' fill='#1b1f27'>foro guida Ø3,3 × 16</text><text x='124' y='186' font-size='11' fill='#1b1f27'>vite 4 × 20 svasata</text><text x='206' y='150' font-size='11' fill='#1b1f27'>tenone 5 mm · gioco 0,1</text></svg>"
    },
    {
-    "title": "Porta-telecomando: guida e inclinazione",
-    "html": "<p>Fra la base e il controller ci sono 154 mm: un telecomando da 150,7 mm in piedi ci starebbe, ma non si potrebbe sfilare. Per questo la tasca è inclinata di 20° verso l'esterno: la cima del telecomando finisce 19,6 mm fuori dall'impugnatura del controller e si estrae tirandolo lungo il suo asse, lontano dal montante.</p><p>La guida è verticale e chiusa in basso: il modulo scende per gravità fino alla battuta, a 18 mm dalla base, e la coda di rondine lo tiene contro il fianco anche con il telecomando che spinge in fuori. In alto la guida esce dal bordo anteriore del montante, dove questo arretra: è da lì che entra la lingua. Mentre scende il modulo passa sotto l'impugnatura del controller, per questo il controller va tolto quando si monta o si sposta il modulo.</p><p>Le guide sono una per fianco a X −17 e il modulo è centrato sulla sua lingua: girato di 180° attorno all'asse verticale va sull'altro lato senza cambiare nulla.</p>"
+    "title": "Moduli sui fianchi: guida e appoggio",
+    "html": "<p>Fra la base e il controller ci sono 154 mm: un telecomando da 150,7 mm in piedi ci starebbe, ma non si potrebbe sfilare. Per questo la tasca è inclinata di 20° verso l'esterno: la cima del telecomando finisce 19,6 mm fuori dall'impugnatura del controller e si estrae tirandolo lungo il suo asse, lontano dal montante.</p><p>La guida è verticale e chiusa in basso. Il modulo scende finché appoggia sulla base; la lingua si ferma 0,5 mm sopra la battuta, a 18 mm dalla base, così il peso va sul piano, e la coda di rondine lo tiene contro il fianco anche con il telecomando che spinge in fuori. In alto la guida esce dal bordo anteriore del montante, dove questo arretra: è da lì che entra la lingua. Mentre scende il modulo passa sotto l'impugnatura del controller, per questo il controller va tolto quando si monta o si sposta il modulo.</p><p>Le guide sono una per fianco a X −17: su +Y va il porta-telecomando, su −Y il porta-FreeBuds.</p>"
    },
    {
-    "title": "La culla delle FreeBuds 3",
-    "html": "<p>La custodia delle FreeBuds 3 è un disco Ø60,9 × 21,8 mm (scheda Huawei). La tasca è un cilindro Ø62 × 23 mm, con il fondo 2 mm sopra la base: tiene la custodia per i 32 mm più bassi. L'intaglio a U (raggio 17 mm) apre le due sponde fino a 14,5 mm dal fondo. <b>Le misure vengono dalla scheda del produttore: controllale sulla custodia reale</b> prima di stampare la culla. La culla non lascia passare il cavo USB-C. La culla è un pezzo a parte: se la custodia reale non ci sta si ristampa solo lei (circa 3 ore) e non la base. Il tacco la tiene ferma in piano, il peso della custodia la tiene giù.</p>"
+    "title": "Il porta-FreeBuds",
+    "html": "<p>La custodia delle FreeBuds 3 è un disco Ø60,9 × 21,8 mm (scheda Huawei). Prima stava in una culla dietro il montante, incastrata nella base, ma lì finiva sotto le cuffie appese. Ora sta sul fianco libero, in piedi con le facce parallele al montante: sporge 29 mm oltre il fianco e resta a 13,5 mm dal portapenne. La tasca è un cilindro Ø62 × 23 mm con il fondo 2 mm sopra la base: tiene la custodia per i 32 mm più bassi. <b>Le misure vengono dalla scheda del produttore: controllale sulla custodia reale.</b> Se non ci sta si ristampa solo il modulo.</p>"
    }
   ]
  },
@@ -515,5 +515,5 @@
    }
   ]
  },
- "footer_html": "Creata il 25 ottobre 2026. Guida offline: aprire questo file dalla cartella del progetto."
+ "footer_html": "Creata il 25 ottobre 2026, rivista il 31 ottobre 2026. Guida offline: aprire questo file dalla cartella del progetto."
 }

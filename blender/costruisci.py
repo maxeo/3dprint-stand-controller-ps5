@@ -20,7 +20,8 @@ STL = os.path.join(ROOT, "stl")
 # --- misure -------------------------------------------------------------
 BASE_TOP = 8.0
 BASE_GROW = 5.0                          # raggio in più del piatto rispetto all'originale (Ø190)
-SLOT_GAP, SLOT_DEEPER = 0.15, 0.3        # gioco per lato della sede del tenone e profondità in più
+SLOT_GAP, SLOT_DEEPER = 0.1, 0.3         # gioco per lato della sede del tenone e profondità in più
+TEN_INSET = 2.0                          # tenone più stretto del piede: la spalla copre i bordi della sede
 # due viti autofilettanti a testa svasata 4 × 20 da sotto, nel piede pieno davanti al tenone
 SCREWS = [(-24.0, -20.0), (-24.0, 20.0)]
 SCREW_HOLE, SCREW_CSK = 4.5, 8.6         # foro passante nella base e svasatura a 90°
@@ -37,19 +38,16 @@ PP_R_END, PP_RIM = 22.5, 3.0             # raggio al piede e in cima, spessore d
 PP_HOLE_V0, PP_HOLE_V1 = 15.5, 83.5      # fascia forata (dal piede): sotto restano piene le punte delle penne
 PP_CELL, PP_STRUT = 7.5, 2.0             # passo delle celle di Voronoi e larghezza delle nervature
 PP_FLOOR = 2.0                           # fondo interno sopra la base (sotto c'è la vite piena)
-# custodia HUAWEI FreeBuds 3: Ø60,9 × 21,8 mm (scheda Huawei)
+# custodia HUAWEI FreeBuds 3: Ø60,9 × 21,8 mm (scheda Huawei), in una culla appoggiata alla base
+# e agganciata alla guida del fianco opposto al telecomando (-Y), con le facce parallele al fianco
 FB_D, FB_T = 60.9, 21.8
-FB_R = FB_D / 2 + 0.55                   # raggio della culla
+FB_R = FB_D / 2 + 0.55                   # raggio della tasca
 FB_W = FB_T + 1.2                        # larghezza della fessura
-FB_WALL = 2.8
-FB_X0 = 31.5                             # inizio culla (retro della colonna a X 28,4)
-FB_FLOOR = 2.0                           # fondo della culla sopra la base
-FB_TOP = 34.0                            # altezza delle sponde
-FB_HALF_Y = FB_R + 3.5
-# la culla è un pezzo a parte: un tacco sotto entra in una sede della base
-FB_PLUG = 3.7                            # altezza del tacco
-FB_INSET = 2.0                           # rientro del tacco dal bordo della culla
-FB_PLUG_GAP = 0.1                        # gioco per lato: incastro a mano, senza colla
+FB_WALL = 2.8                            # sponda esterna
+FB_FLOOR = 2.0                           # fondo della tasca sopra la base
+FB_TOP = 34.0                            # altezza della culla sopra la base
+FB_HALF_X = FB_R + 3.5
+FB_NOTCH = 17.0                          # intaglio a U nella sponda esterna
 # telecomando 37,5 × 14,3 × 150,7: modulo a parte, infilato in una guida a coda di rondine
 # su uno dei due fianchi del montante (le guide sono due, il modulo è lo stesso girato di 180°)
 TC_W, TC_T, TC_L = 37.5, 14.3, 150.7
@@ -57,13 +55,14 @@ TC_GAP = 0.5                             # gioco per lato nella tasca
 TC_TILT = 20.0                           # la cima si allontana dal montante e passa fuori dal controller
 TC_DEPTH = 55.0                          # tasca lungo l'asse del telecomando
 TC_WALL = 2.0
-TC_Z0 = 11.0                             # fondo del modulo, 3 mm sopra la base
+TC_Z0 = BASE_TOP                         # i moduli appoggiano sulla base
 TC_PLATE = 3.0                           # piastra contro il fianco
 SIDE_Y = 34.3                            # fianchi piani del montante
 DT_X = -17.0                             # asse delle guide
 DT_W, DT_D = 10.0, 4.0                   # coda di rondine: larghezza in faccia e profondità, fianchi a 60°
 DT_Z0, DT_Z1 = 18.0, 145.0               # fondo chiuso (battuta) e uscita dal bordo anteriore del montante
 DT_GAP = 0.2                             # gioco della lingua per lato e sul fondo
+DT_LIFT = 0.5                            # la lingua resta sopra la battuta: il peso va sulla base
 DT_LEN = 50.0                            # lingua del modulo
 # taglio del braccio basso, nel profilo del holder (x, y prima della rotazione)
 ARM_CUT = [(-130, -75), (-57.65, -75), (-45.0, -28.0), (-130, -28.0)]
@@ -215,7 +214,20 @@ def dovetail(c, depth, half_face, s, gap=0.0, out=1.0):
 for s_ in (1, -1):
     boolean(sup, prism(dovetail(DT_X, DT_D, DT_W / 2, s_), DT_Z0, DT_Z1, "guida", C_STAMPA), 'DIFFERENCE')
 
-# --- P01 base: perno filettato + culla FreeBuds ------------------------
+# tenone ristretto di TEN_INSET per lato: nell'originale è largo quanto il montante e la sede
+# si vede ai fianchi. Sul fianco +Y (sul piatto in stampa) il gradino è a 45°, senza sbalzi
+tv = [v.co for v in sup.data.vertices if v.co.z < BASE_TOP - 0.01]
+tx0, tx1 = min(v.x for v in tv), max(v.x for v in tv)
+ty0, ty1 = min(v.y for v in tv), max(v.y for v in tv)
+tz0 = min(v.z for v in tv)
+boolean(sup, box(tx0 - 1, tx1 + 1, ty0 - 1, ty1 + 1, tz0 - 1, BASE_TOP, "tenone_vecchio", C_STAMPA), 'DIFFERENCE')
+ten = prism([(ty0 + TEN_INSET, tz0), (ty1 - TEN_INSET - (BASE_TOP - tz0), tz0),
+             (ty1 - TEN_INSET + 0.5, BASE_TOP + 0.5), (ty0 + TEN_INSET, BASE_TOP + 0.5)],
+            tx0 + TEN_INSET, tx1 - TEN_INSET, "tenone", C_STAMPA)
+ten.data.transform(Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1))))
+boolean(sup, ten, 'UNION')
+
+# --- P01 base: perno filettato -----------------------------------------
 base = base_o.copy(); base.data = base_o.data.copy()
 base.name = base.data.name = "P01_Base"
 C_STAMPA.objects.link(base)
@@ -227,12 +239,10 @@ for v in base.data.vertices:
     if r > 50:
         v.co.xy *= (r + BASE_GROW) / r
 
-# sede del tenone: 0,15 mm di gioco per lato e 0,3 mm più profonda, così il montante entra a mano
-# e appoggia sempre con la spalla sul piano (nell'originale il gioco è zero)
-tv = [v.co for v in sup.data.vertices if v.co.z < BASE_TOP - 0.01]
-tx0, tx1 = min(v.x for v in tv), max(v.x for v in tv)
-ty0, ty1 = min(v.y for v in tv), max(v.y for v in tv)
-tz0 = min(v.z for v in tv)
+# sede del tenone ristretto: 0,1 mm di gioco per lato e 0,3 mm più profonda, così il montante entra
+# a mano e appoggia sempre con la spalla sul piano; sul fianco +Y la sede segue la cima del gradino a 45°
+tx0, tx1 = tx0 + TEN_INSET, tx1 - TEN_INSET
+ty0, ty1 = ty0 + TEN_INSET, ty1 - TEN_INSET
 boolean(base, box(tx0 - SLOT_GAP, tx1 + SLOT_GAP, ty0 - SLOT_GAP, ty1 + SLOT_GAP,
                   tz0 - SLOT_DEEPER, BASE_TOP + 1.0, "sede_giocata", C_STAMPA), 'DIFFERENCE')
 # fori passanti con svasatura a 90° sotto la base, per le viti a testa svasata
@@ -248,7 +258,6 @@ def female_r(t, z):
 sock = radial_solid(female_r, BASE_TOP - TH_RECESS, BASE_TOP + 1.0, TH_X, TH_Y, "madrevite", C_STAMPA)
 boolean(base, sock, 'DIFFERENCE')
 
-fx0, fx1 = FB_X0, FB_X0 + 2 * FB_WALL + FB_W
 def rounded_rect(x0, x1, y0, y1, r, n=6):
     pts = []
     for cx, cy, a0 in ((x1 - r, y0 + r, -90), (x1 - r, y1 - r, 0), (x0 + r, y1 - r, 90), (x0 + r, y0 + r, 180)):
@@ -257,36 +266,6 @@ def rounded_rect(x0, x1, y0, y1, r, n=6):
             pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
     return pts
 
-def x_cylinder(r, length, cx, cz, name):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=180, radius=r, depth=length,
-                                        location=(cx, 0, cz), rotation=(0, math.radians(90), 0))
-    o = bpy.context.active_object
-    o.name = name
-    for u in o.users_collection:
-        u.objects.unlink(o)
-    C_STAMPA.objects.link(o)
-    return o
-
-# --- P05 culla FreeBuds: pezzo a parte con un tacco incastrato nella base ---
-cr = prism(rounded_rect(fx0, fx1, -FB_HALF_Y, FB_HALF_Y, 3.0), BASE_TOP, BASE_TOP + FB_TOP, "P05_Culla", C_STAMPA)
-boolean(cr, prism(rounded_rect(fx0 + FB_INSET, fx1 - FB_INSET, -FB_HALF_Y + FB_INSET, FB_HALF_Y - FB_INSET, 1.5),
-                  BASE_TOP - FB_PLUG, BASE_TOP + 0.5, "tacco", C_STAMPA), 'UNION')
-fb_cz = BASE_TOP + FB_FLOOR + FB_R
-boolean(cr, x_cylinder(FB_R, FB_W, (fx0 + fx1) / 2, fb_cz, "tasca"), 'DIFFERENCE')
-# intaglio a U nelle due sponde: la custodia resta in vista e si spinge fuori col dito
-FB_NOTCH = 17.0
-boolean(cr, x_cylinder(FB_NOTCH, fx1 - fx0 + 2, (fx0 + fx1) / 2, fb_cz, "intaglio"), 'DIFFERENCE')
-boolean(cr, box(fx0 - 1, fx1 + 1, -FB_NOTCH, FB_NOTCH, fb_cz, fb_cz + 40, "intaglio_alto", C_STAMPA), 'DIFFERENCE')
-# smusso di 0,8 mm sugli spigoli alti della culla
-bm = bmesh.new(); bm.from_mesh(cr.data)
-edges = [e for e in bm.edges if all(abs(v.co.z - (BASE_TOP + FB_TOP)) < 1e-3 for v in e.verts)
-         and abs(e.verts[0].co.x - e.verts[1].co.x) + abs(e.verts[0].co.y - e.verts[1].co.y) > 2.0]
-bmesh.ops.bevel(bm, geom=edges, offset=0.8, segments=1, affect='EDGES')
-bm.to_mesh(cr.data); bm.free()
-# sede del tacco nella base, 0,3 mm più profonda: la culla appoggia sempre con la spalla
-g = FB_PLUG_GAP
-boolean(base, prism(rounded_rect(fx0 + FB_INSET - g, fx1 - FB_INSET + g, -FB_HALF_Y + FB_INSET - g, FB_HALF_Y - FB_INSET + g,
-                                 1.5 + g), BASE_TOP - FB_PLUG - 0.3, BASE_TOP + 1.0, "sede_culla", C_STAMPA), 'DIFFERENCE')
 bm = bmesh.new(); bm.from_mesh(base.data)
 # il piano superiore esce dalle booleane a ventaglio, con schegge lunghe dal perno agli angoli
 # della sede (si vedono come righe nella guida): lo ritriangolo con spigoli scambiati alla Delaunay
@@ -470,9 +449,38 @@ for p in box_pts(-cw, cw, 0, ct, 0, 200):
     bm.verts.new(TC_M @ p)
 bmesh.ops.convex_hull(bm, input=bm.verts)
 boolean(tcm, obj_from_bm(bm, "cavita", C_STAMPA), 'DIFFERENCE')
-tongue = prism(dovetail(DT_X, DT_D - DT_GAP, DT_W / 2, 1, gap=DT_GAP, out=DT_GAP + 0.5),
-               DT_Z0, DT_Z0 + DT_LEN, "lingua", C_STAMPA)
-boolean(tcm, tongue, 'UNION')
+def tongue(z1):
+    return prism(dovetail(DT_X, DT_D - DT_GAP, DT_W / 2, 1, gap=DT_GAP, out=DT_GAP + 0.5),
+                 DT_Z0 + DT_LIFT, z1, "lingua", C_STAMPA)
+boolean(tcm, tongue(DT_Z0 + DT_LEN), 'UNION')
+
+# --- P05 porta-FreeBuds -----------------------------------------------
+# come il porta-telecomando: costruito sul fianco +Y e poi specchiato sul fianco -Y
+def y_cylinder(r, y0, y1, cx, cz, name, seg=180):
+    o = prism([(cx + r * math.cos(2 * math.pi * i / seg), cz + r * math.sin(2 * math.pi * i / seg)) for i in range(seg)],
+              y0, y1, name, C_STAMPA)
+    o.data.transform(Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1))))
+    o.data.flip_normals()
+    return o
+
+fb_cz = BASE_TOP + FB_FLOOR + FB_R               # asse della custodia
+fb_y1 = plate_y1 + FB_W                          # fine della fessura, poi la sponda esterna
+fbm = prism(rounded_rect(DT_X - FB_HALF_X, DT_X + FB_HALF_X, plate_y0, fb_y1 + FB_WALL, 3.0),
+            BASE_TOP, BASE_TOP + FB_TOP, "P05_Porta_FreeBuds", C_STAMPA)
+boolean(fbm, y_cylinder(FB_R, plate_y1, fb_y1, DT_X, fb_cz, "tasca"), 'DIFFERENCE')
+# intaglio a U nella sponda esterna: la custodia resta in vista e si spinge su col dito
+boolean(fbm, y_cylinder(FB_NOTCH, fb_y1 - 0.5, fb_y1 + FB_WALL + 1, DT_X, fb_cz, "intaglio"), 'DIFFERENCE')
+boolean(fbm, box(DT_X - FB_NOTCH, DT_X + FB_NOTCH, fb_y1 - 0.5, fb_y1 + FB_WALL + 1, fb_cz, fb_cz + 40,
+                 "intaglio_alto", C_STAMPA), 'DIFFERENCE')
+# smusso di 0,8 mm sugli spigoli alti
+bm = bmesh.new(); bm.from_mesh(fbm.data)
+edges = [e for e in bm.edges if all(abs(v.co.z - (BASE_TOP + FB_TOP)) < 1e-3 for v in e.verts)
+         and abs(e.verts[0].co.x - e.verts[1].co.x) + abs(e.verts[0].co.y - e.verts[1].co.y) > 2.0]
+bmesh.ops.bevel(bm, geom=edges, offset=0.8, segments=1, affect='EDGES')
+bm.to_mesh(fbm.data); bm.free()
+boolean(fbm, tongue(BASE_TOP + FB_TOP - 1.0), 'UNION')
+fbm.data.transform(Matrix.Scale(-1, 4, (0, 1, 0)))
+fbm.data.flip_normals()
 
 # --- riferimento: telecomando ------------------------------------------
 bm = bmesh.new()
@@ -484,8 +492,8 @@ bev = tc.modifiers.new("arrotonda", 'BEVEL'); bev.width = 3; bev.segments = 4
 
 # --- riferimento: custodia FreeBuds 3 ----------------------------------
 bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=FB_D / 2, depth=FB_T,
-                                    location=((fx0 + fx1) / 2, 0, BASE_TOP + FB_FLOOR + FB_D / 2 + 0.55),
-                                    rotation=(0, math.radians(90), 0))
+                                    location=(DT_X, -(plate_y1 + FB_W / 2), fb_cz - FB_R + FB_D / 2),
+                                    rotation=(math.radians(90), 0, 0))
 fb = bpy.context.active_object
 fb.name = fb.data.name = "RIF_FreeBuds3_custodia"
 bev = fb.modifiers.new("arrotonda", 'BEVEL'); bev.width = 6; bev.segments = 6
@@ -501,7 +509,7 @@ def mat(name, rgb):
     bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     bsdf.inputs[0].default_value = (*rgb, 1)
     return m
-for o, rgb in [(base, (0.12, 0.12, 0.13)), (sup, (0.15, 0.15, 0.16)), (cup, (0.75, 0.75, 0.72)), (fb, (0.95, 0.95, 0.95)), (cr, (0.12, 0.12, 0.13)),
+for o, rgb in [(base, (0.12, 0.12, 0.13)), (sup, (0.15, 0.15, 0.16)), (cup, (0.75, 0.75, 0.72)), (fb, (0.95, 0.95, 0.95)), (fbm, (0.75, 0.75, 0.72)),
                (tcm, (0.75, 0.75, 0.72)), (tc, (0.05, 0.05, 0.05))]:
     o.data.materials.append(mat("M_" + o.name, rgb))
 
@@ -542,12 +550,9 @@ def pilot_walls():
         out[name] = round(best, 2)
     return out
 
-geo = {"montaggio": {o.name: info(o) for o in (base, sup, cup, tcm, cr)},
+geo = {"montaggio": {o.name: info(o) for o in (base, sup, cup, tcm, fbm)},
        "giochi_mm": {"portapenne-sostegno": round(min(v.co.x for v in sup.data.vertices
-                                                           if BASE_TOP < v.co.z < BASE_TOP + PP_H) - (TH_X + PP_R), 2), "culla-sostegno": round(FB_X0 - max(v.co.x for v in sup.data.vertices
-                                                           if BASE_TOP + 0.01 < v.co.z < BASE_TOP + FB_TOP + 1), 2),
-                     "custodia-sostegno": round(FB_X0 + FB_WALL + 0.6 - max(v.co.x for v in sup.data.vertices
-                                                           if BASE_TOP < v.co.z < BASE_TOP + FB_FLOOR + FB_D + 1), 2),
+                                                           if BASE_TOP < v.co.z < BASE_TOP + PP_H) - (TH_X + PP_R), 2),
                      "custodia-culla_raggio": round(FB_R - FB_D / 2, 2)},
        "viti": {"posizioni": SCREWS, "foro_base": SCREW_HOLE, "svasatura": SCREW_CSK, "foro_guida": SCREW_PILOT,
                 "profondita_guida": SCREW_PILOT_DEPTH,
@@ -556,17 +561,18 @@ geo = {"montaggio": {o.name: info(o) for o in (base, sup, cup, tcm, cr)},
                 "gioco_sede_per_lato": SLOT_GAP, "sede_piu_profonda": SLOT_DEEPER},
        "filetto": {"diametro_vite": TH_R * 2, "passo": TH_P, "profondita": TH_H, "lunghezza_vite": TH_LEN,
                    "gioco_radiale": TH_GAP, "madrevite_profonda": TH_RECESS},
-       "culla": {"tacco": FB_PLUG, "rientro_tacco": FB_INSET, "gioco_tacco_per_lato": FB_PLUG_GAP,
-                 "fondo_sotto_la_sede": round(BASE_TOP - FB_PLUG - 0.3, 2)},
+       "porta_freebuds": {"fessura": FB_W, "raggio_tasca": round(FB_R, 2), "asse_z": round(fb_cz, 2),
+                          "altezza": FB_TOP, "intaglio": FB_NOTCH},
+       "tenone": {"rientro_per_lato": TEN_INSET, "x": [round(tx0, 2), round(tx1, 2)], "y": [round(ty0, 2), round(ty1, 2)]},
        "guida_telecomando": {"x_asse": DT_X, "larghezza_in_faccia": DT_W, "profondita": DT_D, "z": [DT_Z0, DT_Z1],
-                             "gioco_lingua": DT_GAP, "lunghezza_lingua": DT_LEN, "inclinazione_tasca": TC_TILT},
+                             "gioco_lingua": DT_GAP, "lunghezza_lingua": DT_LEN, "lingua_sopra_battuta": DT_LIFT, "inclinazione_tasca": TC_TILT},
        "holder": {"traslazione_x": round(tx, 3), "spalla_y": round(shoulder, 3)}}
 
 # STL nell'orientamento di stampa
 os.makedirs(STL, exist_ok=True)
 PRINT_M = {base: Matrix.Identity(4), cup: Matrix.Translation((-TH_X, -TH_Y, -z_bot)),
-           sup: HOLD_M.inverted(), tcm: Matrix.Identity(4), cr: Matrix.Identity(4)}
-files = {base: "P01_Base.stl", sup: "P02_Sostegno.stl", cup: "P03_Portapenne.stl", tcm: "P04_Portatelecomando.stl", cr: "P05_Culla_FreeBuds.stl"}
+           sup: HOLD_M.inverted(), tcm: Matrix.Identity(4), fbm: Matrix.Identity(4)}
+files = {base: "P01_Base.stl", sup: "P02_Sostegno.stl", cup: "P03_Portapenne.stl", tcm: "P04_Portatelecomando.stl", fbm: "P05_Porta_FreeBuds.stl"}
 geo["stampa"] = {}
 for o, fn in files.items():
     tmp = o.copy(); tmp.data = o.data.copy(); C_STAMPA.objects.link(tmp)
@@ -607,9 +613,46 @@ def world_gap(a, b):
 geo["giochi_mm"]["telecomando-controller"] = world_gap(tc, bpy.data.objects["ACC_DualSense"])
 geo["giochi_mm"]["telecomando-penne"] = min(world_gap(tc, o) for o in bpy.data.objects if o.name.startswith("ACC_Penna"))
 geo["giochi_mm"]["modulo-portapenne"] = world_gap(tcm, cup)
+geo["giochi_mm"]["freebuds-portapenne"] = world_gap(fbm, cup)
+geo["giochi_mm"]["freebuds-controller"] = world_gap(fbm, bpy.data.objects["ACC_DualSense"])
+geo["giochi_mm"]["freebuds-cuffie"] = world_gap(fbm, bpy.data.objects["ACC_Cuffie_esempio"])
+geo["giochi_mm"]["freebuds-penne"] = min(world_gap(fbm, o) for o in bpy.data.objects if o.name.startswith("ACC_Penna"))
+geo["giochi_mm"]["moduli-base"] = round(min(min(v.co.z for v in o.data.vertices) for o in (tcm, fbm)) - BASE_TOP, 3)
 with open(os.path.join(ROOT, "dati", "geometria.json"), "w", encoding="utf-8") as f:
     json.dump(geo, f, indent=1, ensure_ascii=False)
 print("DISTANZE", geo["giochi_mm"])
+
+# accessori per la guida (pulsante "Accessori" nella vista 3D): una mesh per oggetto e materiale,
+# in coordinate di montaggio; li inietta dati/applica_accessori_guida.js dopo build_guide.py
+ACC_NAMES = {"ACC_DualSense": "Controller DualSense", "ACC_Cuffie_esempio": "Cuffie",
+             "RIF_Telecomando": "Telecomando", "RIF_FreeBuds3_custodia": "Custodia FreeBuds 3"}
+acc_out = []
+deps = bpy.context.evaluated_depsgraph_get()
+for o in C_RIF.objects:
+    me = o.evaluated_get(deps).to_mesh()
+    bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bm.verts.ensure_lookup_table()
+    for mi, m in enumerate(o.data.materials or [None]):
+        faces = [f for f in bm.faces if f.material_index == mi]
+        if not faces:
+            continue
+        idx = {}
+        verts = []
+        for f in faces:
+            for v in f.verts:
+                if v.index not in idx:
+                    idx[v.index] = len(verts)
+                    verts.append([round(c, 2) for c in o.matrix_world @ v.co])
+        rgb = m.diffuse_color[:3] if m else (0.8, 0.8, 0.8)
+        acc_out.append({"id": "%s_%d" % (o.name, mi),
+                        "label": ACC_NAMES.get(o.name, "Penna" if o.name.startswith("ACC_Penna") else o.name),
+                        "color": [round(255 * min(1.0, c ** (1 / 2.2))) for c in rgb],
+                        "vertices": verts, "triangles": [[idx[v.index] for v in f.verts] for f in faces]})
+    bm.free()
+with open(os.path.join(ROOT, "dati", "accessori.json"), "w", encoding="utf-8") as f:
+    json.dump(acc_out, f, separators=(",", ":"))
+print("ACCESSORI", sum(len(a["triangles"]) for a in acc_out), "triangoli")
 
 for path in (os.path.abspath(__file__), acc_path):
     txt = bpy.data.texts.new(os.path.basename(path))

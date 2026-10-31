@@ -125,8 +125,10 @@ def pens(c, colors):
 
 
 def headphones(c, black, grey):
-    """Archetto a sezione 34 × 8 mm sulla sella del gancio, padiglioni ovali ai lati."""
-    R, half = 88.0, math.radians(78)
+    """Archetto a sezione 34 × 8 mm sulla sella del gancio, padiglioni ovali ai lati.
+    Misure prese dalla foto delle cuffie reali (ASUS ROG): padiglioni circa 100 × 85 mm, che
+    appesi scendono fino a circa 5 cm dalla base."""
+    R, half = 87.5, math.radians(95)
     zc = HOOK_TOP + 4 - R
     bm = bmesh.new()
     n = 40
@@ -147,8 +149,8 @@ def headphones(c, black, grey):
     yz_end = (R * math.sin(half), zc + R * math.cos(half))
     for s in (-1, 1):
         cup = sphere(1)
-        put(bm, cup, Matrix.Translation((HOOK_X, s * (yz_end[0] + 6), yz_end[1] - 38)) @ Matrix.Diagonal((34, 20, 44, 1)), 0)
-        put(bm, cylinder(30, 6), Matrix.Translation((HOOK_X, s * (yz_end[0] - 12), yz_end[1] - 38))
+        put(bm, cup, Matrix.Translation((HOOK_X, s * (yz_end[0] + 6), yz_end[1] - 45)) @ Matrix.Diagonal((42, 24, 50, 1)), 0)
+        put(bm, cylinder(36, 6), Matrix.Translation((HOOK_X, s * (yz_end[0] - 14), yz_end[1] - 45))
             @ Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Diagonal((1, 1.3, 1, 1)), 1)   # cuscinetti
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return add_object(PREFIX + "Cuffie_esempio", bm, [black, grey], c)
