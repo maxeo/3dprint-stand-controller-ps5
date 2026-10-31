@@ -12,7 +12,7 @@ from mathutils import Matrix, Vector
 PREFIX = "ACC_"
 CUP = Vector((-63.5, 0.0, 10.0))          # centro del fondo interno del portapenne
 CUP_R_IN, CUP_TOP = 19.5, 98.0          # bordo del portapenne: foro Ø39 in cima
-HOOK_X, HOOK_TOP = 70.0, 240.6            # centro e quota della sella del gancio cuffie
+HOOK_X, HOOK_TOP = 72.0, 240.0            # centro e piano della sella del gancio cuffie (X 48…98, fra due labbri)
 
 
 def collection():
@@ -145,8 +145,9 @@ def sweep(bm, pts, side, hw, ht, mat_index, n=16):
 
 
 def cup_profile():
-    """Padiglione a goccia (ROG Delta S): 92 mm in larghezza, 112 in altezza, punta in basso."""
-    poly = [(-46, 30), (-34, 50), (34, 50), (46, 30), (36, -20), (12, -62), (-12, -62), (-36, -20)]
+    """Padiglione a triangolo arrotondato (ROG Delta S): 100 mm in larghezza, 112 in altezza,
+    largo in alto e con la punta in basso molto smussata."""
+    poly = [(-50, 32), (-40, 52), (40, 52), (50, 32), (46, -12), (26, -52), (0, -62), (-26, -52), (-46, -12)]
     for _ in range(4):                                     # angoli arrotondati (Chaikin)
         poly = [p for a, b in zip(poly, poly[1:] + poly[:1])
                 for p in ((0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]),
@@ -166,27 +167,29 @@ def loft(bm, poly, cx, cz, layers, mat_index):
 
 def headphones(c, black, grey, white):
     """Cuffie ASUS ROG Delta S misurate sulle foto: archetto imbottito 40 × 22 mm sulla sella del
-    gancio, padiglioni a goccia 92 × 112 mm spessi 54 (guscio 28 + cuscinetto 26) che appesi
-    arrivano a 2 cm dalla base, archetti bianchi attorno alla metà alta dei padiglioni."""
-    CUP_Z = 82.0                        # centro dei padiglioni
-    Y_IN, Y_SHELL, Y_OUT = 72.0, 98.0, 126.0   # cuscinetto, inizio guscio, esterno (per lato)
-    Y_YOKE = 108.0                      # piano degli archetti bianchi e delle estremità dell'archetto
-    YOKE_R = 51.0
+    gancio, padiglioni a goccia 92 × 112 mm spessi 60 (cuscinetto 28 + guscio 32). Appese al
+    gancio si chiudono: i cuscinetti si toccano al centro, fra 4 e 15 cm dalla base. Gli archetti
+    bianchi sono a U attorno alla metà alta dei padiglioni ma inclinati: in cima stanno larghi
+    quanto le estremità dell'archetto, i perni sono sul guscio."""
+    CUP_X, CUP_Z = HOOK_X - 9, 104.0    # centro dei padiglioni: più avanti del gancio, quasi contro il montante
+    Y_IN, Y_SHELL, Y_OUT = 1.0, 29.0, 61.0     # cuscinetto, inizio guscio, esterno (per lato)
+    Y_PIVOT = 55.0                      # perni degli archetti bianchi, sul guscio
+    YOKE_RX = 51.0                      # semiapertura della U, attorno al padiglione
+    BAND_Y, BAND_Z = 76.0, 172.0        # estremità dell'archetto imbottito, dove comincia la U
     bm = bmesh.new()
-    # archetto: mezza ellisse dalla sella fino alla cima degli archetti bianchi
-    z_end = CUP_Z + YOKE_R
-    zc, b = z_end + 20, HOOK_TOP + 11 - (z_end + 20)
-    pts = [Vector((HOOK_X, Y_YOKE * math.sin(t), zc + b * math.cos(t)))
+    # archetto: mezza ellisse che appoggia sui due spigoli della sella (Y ±34,3), fino alle estremità
+    b = (HOOK_TOP + 11 - BAND_Z) / math.sqrt(1 - (34.3 / BAND_Y) ** 2)
+    pts = [Vector((CUP_X + (HOOK_X - CUP_X) * math.cos(t), BAND_Y * math.sin(t), BAND_Z + b * math.cos(t)))
            for t in (math.pi / 2 * (-1 + 2 * i / 40) for i in range(41))]
-    pts = [Vector((HOOK_X, -Y_YOKE, z_end))] + pts + [Vector((HOOK_X, Y_YOKE, z_end))]
     sweep(bm, pts, Vector((1, 0, 0)), 20, 11, 0)
     prof = cup_profile()
     for s in (-1, 1):
-        # guscio (nero) e cuscinetto (grigio), con i bordi arrotondati
-        loft(bm, prof, HOOK_X, CUP_Z, [(s * Y_OUT, 0.8), (s * (Y_OUT - 3), 0.95), (s * (Y_OUT - 9), 1.0), (s * Y_SHELL, 1.0)], 0)
-        loft(bm, prof, HOOK_X, CUP_Z, [(s * (Y_SHELL + 1), 0.96), (s * (Y_IN + 6), 0.96), (s * Y_IN, 0.82)], 1)
-        # archetto bianco a U attorno alla metà alta del padiglione, perni ai lati
-        arc = [Vector((HOOK_X + YOKE_R * math.cos(a), s * Y_YOKE, CUP_Z + YOKE_R * math.sin(a)))
+        # guscio e cuscinetto (nero opaco), con i bordi arrotondati
+        loft(bm, prof, CUP_X, CUP_Z, [(s * Y_OUT, 0.8), (s * (Y_OUT - 3), 0.95), (s * (Y_OUT - 9), 1.0), (s * Y_SHELL, 1.0)], 0)
+        loft(bm, prof, CUP_X, CUP_Z, [(s * (Y_SHELL + 1), 0.96), (s * (Y_IN + 6), 0.96), (s * Y_IN, 0.82)], 1)
+        # archetto bianco a U: dalla cima (estremità dell'archetto) scende ai perni sul guscio
+        arc = [Vector((CUP_X + YOKE_RX * math.cos(a), s * (Y_PIVOT + (BAND_Y - Y_PIVOT) * max(0.0, math.sin(a)) ** 2),
+                       CUP_Z + (BAND_Z - CUP_Z) * math.sin(a)))
                for a in (math.radians(-10 + 200 * i / 30) for i in range(31))]
         sweep(bm, arc, Vector((0, 1, 0)), 4, 5, 2)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -199,7 +202,7 @@ def build(controller_matrix=None):
         bpy.data.objects.remove(o)
     white = material("M_ACC_bianco", (0.92, 0.92, 0.9))
     black = material("M_ACC_nero", (0.03, 0.03, 0.03))
-    grey = material("M_ACC_grigio", (0.25, 0.25, 0.27))
+    grey = material("M_ACC_grigio", (0.07, 0.07, 0.075))
     ds = dualsense(c, white, black)
     if controller_matrix is None:
         # faccia verso il davanti, inclinata di 35°; impugnature giù, davanti al braccio
