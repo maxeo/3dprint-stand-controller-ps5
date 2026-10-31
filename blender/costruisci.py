@@ -624,8 +624,10 @@ with open(os.path.join(ROOT, "dati", "geometria.json"), "w", encoding="utf-8") a
     json.dump(geo, f, indent=1, ensure_ascii=False)
 print("DISTANZE", geo["giochi_mm"])
 
-# accessori per la guida (pulsante "Accessori" nella vista 3D): una mesh per oggetto e materiale,
+# accessori per la guida (riga "Accessori" nella legenda): una mesh per oggetto e materiale, col nome
+# dell'oggetto e il pezzo ("Penne" raccoglie le cinque penne: si selezionano insieme o una per una),
 # in coordinate di montaggio; li legge build_guide.py dalla voce "accessories" di guida_spec.json
+PEN_NAMES = {"ACC_Penna_%d" % (k + 1): "Penna " + n for k, n in enumerate(("blu", "rossa", "verde", "gialla", "nera"))}  # colori di accessori.pens
 ACC_NAMES = {"ACC_DualSense": "Controller DualSense", "ACC_Cuffie_esempio": "Cuffie",
              "RIF_Telecomando": "Telecomando", "RIF_FreeBuds3_custodia": "Custodia FreeBuds 3"}
 acc_out = []
@@ -648,7 +650,8 @@ for o in C_RIF.objects:
                     verts.append([round(c, 2) for c in o.matrix_world @ v.co])
         rgb = m.diffuse_color[:3] if m else (0.8, 0.8, 0.8)
         acc_out.append({"id": "%s_%d" % (o.name, mi),
-                        "label": ACC_NAMES.get(o.name, "Penna" if o.name.startswith("ACC_Penna") else o.name),
+                        "label": ACC_NAMES.get(o.name, PEN_NAMES.get(o.name, o.name)),
+                        "piece": "Penne" if o.name.startswith("ACC_Penna") else ACC_NAMES.get(o.name, o.name),
                         "color": [round(255 * min(1.0, c ** (1 / 2.2))) for c in rgb],
                         "vertices": verts, "triangles": [[idx[v.index] for v in f.verts] for f in faces]})
     bm.free()
