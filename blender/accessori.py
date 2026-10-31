@@ -124,36 +124,73 @@ def pens(c, colors):
     return out
 
 
-def headphones(c, black, grey):
-    """Archetto a sezione 34 × 8 mm sulla sella del gancio, padiglioni ovali ai lati.
-    Misure prese dalla foto delle cuffie reali (ASUS ROG): padiglioni circa 100 × 85 mm, che
-    appesi scendono fino a circa 5 cm dalla base."""
-    R, half = 87.5, math.radians(95)
-    zc = HOOK_TOP + 4 - R
-    bm = bmesh.new()
-    n = 40
+def sweep(bm, pts, side, hw, ht, mat_index, n=16):
+    """Nastro a sezione arrotondata (hw × ht di semiassi) lungo la polilinea pts; side è l'asse
+    della larghezza, la profondità è perpendicolare a side e alla tangente."""
     rings = []
-    for i in range(n + 1):
-        t = -half + 2 * half * i / n
+    for i, p in enumerate(pts):
+        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+        v = side.cross(t).normalized()
         ring = []
-        for dx, dr in ((-17, -4), (17, -4), (17, 4), (-17, 4)):
-            r = R + dr
-            ring.append(bm.verts.new((HOOK_X + dx, r * math.sin(t), zc + r * math.cos(t))))
+        for k in range(n):
+            a = 2 * math.pi * k / n
+            cu, cv = math.cos(a), math.sin(a)
+            u, w = math.copysign(abs(cu) ** 0.5, cu), math.copysign(abs(cv) ** 0.5, cv)   # superellisse
+            ring.append(bm.verts.new(p + side * (u * hw) + v * (w * ht)))
         rings.append(ring)
-    for a, b in zip(rings, rings[1:]):
-        for j in range(4):
-            bm.faces.new((a[j], a[(j + 1) % 4], b[(j + 1) % 4], b[j]))
-    bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1])
-    for f in bm.faces:
-        f.material_index = 0
-    yz_end = (R * math.sin(half), zc + R * math.cos(half))
+    faces = [bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k])) for a, b in zip(rings, rings[1:]) for k in range(n)]
+    faces += [bm.faces.new(rings[0][::-1]), bm.faces.new(rings[-1])]
+    for f in faces:
+        f.material_index = mat_index
+
+
+def cup_profile():
+    """Padiglione a goccia (ROG Delta S): 92 mm in larghezza, 112 in altezza, punta in basso."""
+    poly = [(-46, 30), (-34, 50), (34, 50), (46, 30), (36, -20), (12, -62), (-12, -62), (-36, -20)]
+    for _ in range(4):                                     # angoli arrotondati (Chaikin)
+        poly = [p for a, b in zip(poly, poly[1:] + poly[:1])
+                for p in ((0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]),
+                          (0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]))]
+    return poly
+
+
+def loft(bm, poly, cx, cz, layers, mat_index):
+    """Solido a strati (y, scala) del profilo poly nel piano XZ, chiuso alle estremità."""
+    rings = [[bm.verts.new((cx + s * x, y, cz + s * z)) for x, z in poly] for y, s in layers]
+    n = len(poly)
+    faces = [bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k])) for a, b in zip(rings, rings[1:]) for k in range(n)]
+    faces += [bm.faces.new(rings[0][::-1]), bm.faces.new(rings[-1])]
+    for f in faces:
+        f.material_index = mat_index
+
+
+def headphones(c, black, grey, white):
+    """Cuffie ASUS ROG Delta S misurate sulle foto: archetto imbottito 40 × 22 mm sulla sella del
+    gancio, padiglioni a goccia 92 × 112 mm spessi 54 (guscio 28 + cuscinetto 26) che appesi
+    arrivano a 2 cm dalla base, archetti bianchi attorno alla metà alta dei padiglioni."""
+    CUP_Z = 82.0                        # centro dei padiglioni
+    Y_IN, Y_SHELL, Y_OUT = 72.0, 98.0, 126.0   # cuscinetto, inizio guscio, esterno (per lato)
+    Y_YOKE = 108.0                      # piano degli archetti bianchi e delle estremità dell'archetto
+    YOKE_R = 51.0
+    bm = bmesh.new()
+    # archetto: mezza ellisse dalla sella fino alla cima degli archetti bianchi
+    z_end = CUP_Z + YOKE_R
+    zc, b = z_end + 20, HOOK_TOP + 11 - (z_end + 20)
+    pts = [Vector((HOOK_X, Y_YOKE * math.sin(t), zc + b * math.cos(t)))
+           for t in (math.pi / 2 * (-1 + 2 * i / 40) for i in range(41))]
+    pts = [Vector((HOOK_X, -Y_YOKE, z_end))] + pts + [Vector((HOOK_X, Y_YOKE, z_end))]
+    sweep(bm, pts, Vector((1, 0, 0)), 20, 11, 0)
+    prof = cup_profile()
     for s in (-1, 1):
-        cup = sphere(1)
-        put(bm, cup, Matrix.Translation((HOOK_X, s * (yz_end[0] + 6), yz_end[1] - 45)) @ Matrix.Diagonal((42, 24, 50, 1)), 0)
-        put(bm, cylinder(36, 6), Matrix.Translation((HOOK_X, s * (yz_end[0] - 14), yz_end[1] - 45))
-            @ Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Diagonal((1, 1.3, 1, 1)), 1)   # cuscinetti
+        # guscio (nero) e cuscinetto (grigio), con i bordi arrotondati
+        loft(bm, prof, HOOK_X, CUP_Z, [(s * Y_OUT, 0.8), (s * (Y_OUT - 3), 0.95), (s * (Y_OUT - 9), 1.0), (s * Y_SHELL, 1.0)], 0)
+        loft(bm, prof, HOOK_X, CUP_Z, [(s * (Y_SHELL + 1), 0.96), (s * (Y_IN + 6), 0.96), (s * Y_IN, 0.82)], 1)
+        # archetto bianco a U attorno alla metà alta del padiglione, perni ai lati
+        arc = [Vector((HOOK_X + YOKE_R * math.cos(a), s * Y_YOKE, CUP_Z + YOKE_R * math.sin(a)))
+               for a in (math.radians(-10 + 200 * i / 30) for i in range(31))]
+        sweep(bm, arc, Vector((0, 1, 0)), 4, 5, 2)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return add_object(PREFIX + "Cuffie_esempio", bm, [black, grey], c)
+    return add_object(PREFIX + "Cuffie_esempio", bm, [black, grey, white], c)
 
 
 def build(controller_matrix=None):
@@ -173,7 +210,7 @@ def build(controller_matrix=None):
             @ Matrix.Translation((0, 15, 0))
     ds.matrix_world = controller_matrix
     pens(c, [(0.1, 0.25, 0.75), (0.8, 0.1, 0.1), (0.1, 0.55, 0.2), (0.95, 0.75, 0.1), (0.05, 0.05, 0.05)])
-    headphones(c, black, grey)
+    headphones(c, black, grey, white)
     fb = bpy.data.objects.get("RIF_FreeBuds3_custodia")
     if fb:
         fb.data.materials.clear(); fb.data.materials.append(white)
