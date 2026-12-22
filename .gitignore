@@ -3,3 +3,5 @@
 # Cache Python
 __pycache__/
 *.pyc
+# Foto delle misure, solo in locale
+originale/telecomandi/
