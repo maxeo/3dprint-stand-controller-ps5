@@ -1,0 +1,1206 @@
+{
+ "stampa": {
+  "P01_Base_Occhiali.stl": {
+   "min": [
+    -120.0,
+    -120.0,
+    0.0
+   ],
+   "max": [
+    120.0,
+    120.0,
+    8.0
+   ],
+   "size": [
+    240.0,
+    240.0,
+    8.0
+   ],
+   "volume_mm3": 341143,
+   "non_manifold_edges": 0
+  },
+  "P02_Sostegno_Occhiali.stl": {
+   "min": [
+    -55.29,
+    -124.39,
+    0.0
+   ],
+   "max": [
+    89.94,
+    124.39,
+    68.59
+   ],
+   "size": [
+    145.23,
+    248.78,
+    68.59
+   ],
+   "volume_mm3": 521018,
+   "non_manifold_edges": 0
+  },
+  "P06_Portaocchiali.stl": {
+   "min": [
+    -55.0,
+    -53.2,
+    0.0
+   ],
+   "max": [
+    55.0,
+    3.8,
+    45.0
+   ],
+   "size": [
+    110.0,
+    57.0,
+    45.0
+   ],
+   "volume_mm3": 67571,
+   "non_manifold_edges": 0
+  },
+  "P07_Vano_Regolabile.stl": {
+   "min": [
+    -62.0,
+    30.5,
+    0.0
+   ],
+   "max": [
+    28.0,
+    92.79,
+    54.43
+   ],
+   "size": [
+    90.0,
+    62.29,
+    54.43
+   ],
+   "volume_mm3": 96729,
+   "non_manifold_edges": 0
+  },
+  "P08_Paratia_Spessore.stl": {
+   "min": [
+    -42.45,
+    0.0,
+    0.0
+   ],
+   "max": [
+    42.45,
+    45.0,
+    2.4
+   ],
+   "size": [
+    84.9,
+    45.0,
+    2.4
+   ],
+   "volume_mm3": 6610,
+   "non_manifold_edges": 0
+  },
+  "P09_Paratia_Larghezza.stl": {
+   "min": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    40.5,
+    20.0,
+    2.4
+   ],
+   "size": [
+    40.5,
+    20.0,
+    2.4
+   ],
+   "volume_mm3": 1942,
+   "non_manifold_edges": 0
+  },
+  "P10_Porta_Tre_Telecomandi.stl": {
+   "min": [
+    -73.2,
+    30.5,
+    0.0
+   ],
+   "max": [
+    23.2,
+    108.61,
+    79.65
+   ],
+   "size": [
+    96.4,
+    78.11,
+    79.65
+   ],
+   "volume_mm3": 218284,
+   "non_manifold_edges": 0
+  },
+  "P10_Porta_Tre_Telecomandi_Destra.stl": {
+   "min": [
+    -73.2,
+    -108.61,
+    0.0
+   ],
+   "max": [
+    23.2,
+    -30.5,
+    79.65
+   ],
+   "size": [
+    96.4,
+    78.11,
+    79.65
+   ],
+   "volume_mm3": 218284,
+   "non_manifold_edges": 0
+  },
+  "P03_Portapenne_Largo.stl": {
+   "min": [
+    -32.0,
+    -32.0,
+    0.0
+   ],
+   "max": [
+    32.0,
+    32.0,
+    90.0
+   ],
+   "size": [
+    64.0,
+    64.0,
+    90.0
+   ],
+   "volume_mm3": 25751,
+   "non_manifold_edges": 0
+  },
+  "P03_Portapenne_Largo_Liscio.stl": {
+   "min": [
+    -32.0,
+    -32.0,
+    0.0
+   ],
+   "max": [
+    32.0,
+    32.0,
+    90.0
+   ],
+   "size": [
+    64.0,
+    64.0,
+    90.0
+   ],
+   "volume_mm3": 42820,
+   "non_manifold_edges": 0
+  },
+  "P11_Vite_Portapenne.stl": {
+   "min": [
+    -23.5,
+    -23.5,
+    0.0
+   ],
+   "max": [
+    23.5,
+    23.5,
+    10.5
+   ],
+   "size": [
+    47.0,
+    47.0,
+    10.5
+   ],
+   "volume_mm3": 13850,
+   "non_manifold_edges": 0
+  },
+  "P13_Attacco_Frontale.stl": {
+   "min": [
+    -102.0,
+    -28.0,
+    0.0
+   ],
+   "max": [
+    -37.68,
+    28.0,
+    68.7
+   ],
+   "size": [
+    64.32,
+    56.0,
+    68.7
+   ],
+   "volume_mm3": 42377,
+   "non_manifold_edges": 0
+  },
+  "P12_Portapenne_Fianco.stl": {
+   "min": [
+    -51.3,
+    30.5,
+    0.0
+   ],
+   "max": [
+    17.27,
+    102.09,
+    94.41
+   ],
+   "size": [
+    68.57,
+    71.59,
+    94.41
+   ],
+   "volume_mm3": 99272,
+   "non_manifold_edges": 0
+  },
+  "P12_Portapenne_Fianco_Liscio.stl": {
+   "min": [
+    -51.3,
+    30.5,
+    0.0
+   ],
+   "max": [
+    17.3,
+    102.09,
+    94.41
+   ],
+   "size": [
+    68.6,
+    71.59,
+    94.41
+   ],
+   "volume_mm3": 114019,
+   "non_manifold_edges": 0
+  },
+  "P10_Porta_Tre_Telecomandi_Traforato.stl": {
+   "min": [
+    -73.2,
+    30.5,
+    0.0
+   ],
+   "max": [
+    23.2,
+    108.61,
+    79.65
+   ],
+   "size": [
+    96.4,
+    78.11,
+    79.65
+   ],
+   "volume_mm3": 214174,
+   "non_manifold_edges": 0
+  },
+  "P10_Porta_Tre_Telecomandi_Destra_Traforato.stl": {
+   "min": [
+    -73.2,
+    -108.61,
+    0.0
+   ],
+   "max": [
+    23.2,
+    -30.5,
+    79.65
+   ],
+   "size": [
+    96.4,
+    78.11,
+    79.65
+   ],
+   "volume_mm3": 214174,
+   "non_manifold_edges": 0
+  }
+ },
+ "pose": {
+  "P01O": {
+   "file": "P01_Base_Occhiali.stl",
+   "matrice": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sposta": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "P02O": {
+   "file": "P02_Sostegno_Occhiali.stl",
+   "matrice": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "sposta": [
+    17.7984,
+    34.2951,
+    127.3916
+   ]
+  },
+  "P06": {
+   "file": "P06_Portaocchiali.stl",
+   "matrice": [
+    [
+     0.0,
+     0.969571,
+     0.244809
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -0.244809,
+     0.969571
+    ]
+   ],
+   "sposta": [
+    6.305,
+    0.0,
+    175.0
+   ]
+  },
+  "P07": {
+   "file": "P07_Vano_Regolabile.stl",
+   "matrice": [
+    [
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sposta": [
+    -34.0,
+    0.0,
+    8.0
+   ]
+  },
+  "P08B": {
+   "file": "P08_Paratia_Spessore.stl",
+   "matrice": [
+    [
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -0.34202,
+     0.939693
+    ],
+    [
+     0.0,
+     0.939693,
+     0.34202
+    ]
+   ],
+   "sposta": [
+    -17.0,
+    -64.5592,
+    15.2833
+   ]
+  },
+  "P09A": {
+   "file": "P09_Paratia_Larghezza.stl",
+   "matrice": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     -0.939693,
+     -0.34202,
+     0.0
+    ],
+    [
+     -0.34202,
+     0.939693,
+     0.0
+    ]
+   ],
+   "sposta": [
+    14.2,
+    -39.5164,
+    24.3981
+   ]
+  },
+  "P09B": {
+   "file": "P09_Paratia_Larghezza.stl",
+   "matrice": [
+    [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     -0.939693,
+     -0.34202,
+     0.0
+    ],
+    [
+     -0.34202,
+     0.939693,
+     0.0
+    ]
+   ],
+   "sposta": [
+    -51.8,
+    -39.5164,
+    24.3981
+   ]
+  },
+  "P10": {
+   "file": "P10_Porta_Tre_Telecomandi.stl",
+   "matrice": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sposta": [
+    0.0,
+    0.0,
+    8.0
+   ]
+  },
+  "P03": {
+   "file": "P03_Portapenne_Largo.stl",
+   "matrice": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sposta": [
+    -74.0,
+    0.0,
+    8.0
+   ]
+  },
+  "P11": {
+   "file": "P11_Vite_Portapenne.stl",
+   "matrice": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -0.0,
+     -1.0
+    ]
+   ],
+   "sposta": [
+    -74.0,
+    -0.0,
+    12.5
+   ]
+  },
+  "P12": {
+   "file": "P12_Portapenne_Fianco.stl",
+   "matrice": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sposta": [
+    0.0,
+    0.0,
+    8.0
+   ]
+  },
+  "P13": {
+   "file": "P13_Attacco_Frontale.stl",
+   "matrice": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sposta": [
+    0.0,
+    0.0,
+    8.0
+   ]
+  }
+ },
+ "montaggio": {
+  "P01O": {
+   "min": [
+    -120.0,
+    -120.0,
+    0.0
+   ],
+   "max": [
+    120.0,
+    120.0,
+    8.0
+   ],
+   "size": [
+    240.0,
+    240.0,
+    8.0
+   ],
+   "volume_mm3": 341143,
+   "non_manifold_edges": 0
+  },
+  "P02O": {
+   "min": [
+    -37.5,
+    -34.3,
+    3.0
+   ],
+   "max": [
+    107.73,
+    34.3,
+    251.78
+   ],
+   "size": [
+    145.23,
+    68.59,
+    248.78
+   ],
+   "volume_mm3": 521018,
+   "non_manifold_edges": 0
+  },
+  "P06": {
+   "min": [
+    -45.28,
+    -55.0,
+    174.07
+   ],
+   "max": [
+    19.78,
+    55.0,
+    219.25
+   ],
+   "size": [
+    65.06,
+    110.0,
+    45.18
+   ],
+   "volume_mm3": 67571,
+   "non_manifold_edges": 0
+  },
+  "P07": {
+   "min": [
+    -62.0,
+    -92.79,
+    8.0
+   ],
+   "max": [
+    28.0,
+    -30.5,
+    62.43
+   ],
+   "size": [
+    90.0,
+    62.29,
+    54.43
+   ],
+   "volume_mm3": 96729,
+   "non_manifold_edges": 0
+  },
+  "P08B": {
+   "min": [
+    -59.45,
+    -79.95,
+    15.28
+   ],
+   "max": [
+    25.45,
+    -62.3,
+    58.39
+   ],
+   "size": [
+    84.9,
+    17.65,
+    43.11
+   ],
+   "volume_mm3": 6610,
+   "non_manifold_edges": 0
+  },
+  "P09A": {
+   "min": [
+    11.8,
+    -83.99,
+    10.55
+   ],
+   "max": [
+    14.2,
+    -39.52,
+    42.76
+   ],
+   "size": [
+    2.4,
+    44.47,
+    32.22
+   ],
+   "volume_mm3": 1942,
+   "non_manifold_edges": 0
+  },
+  "P09B": {
+   "min": [
+    -54.2,
+    -83.99,
+    10.55
+   ],
+   "max": [
+    -51.8,
+    -39.52,
+    42.76
+   ],
+   "size": [
+    2.4,
+    44.47,
+    32.22
+   ],
+   "volume_mm3": 1942,
+   "non_manifold_edges": 0
+  },
+  "P10": {
+   "min": [
+    -73.2,
+    30.5,
+    8.0
+   ],
+   "max": [
+    23.2,
+    108.61,
+    87.65
+   ],
+   "size": [
+    96.4,
+    78.11,
+    79.65
+   ],
+   "volume_mm3": 218284,
+   "non_manifold_edges": 0
+  },
+  "P03": {
+   "min": [
+    -106.0,
+    -32.0,
+    8.0
+   ],
+   "max": [
+    -42.0,
+    32.0,
+    98.0
+   ],
+   "size": [
+    64.0,
+    64.0,
+    90.0
+   ],
+   "volume_mm3": 25751,
+   "non_manifold_edges": 0
+  },
+  "P11": {
+   "min": [
+    -97.5,
+    -23.5,
+    2.0
+   ],
+   "max": [
+    -50.5,
+    23.5,
+    12.5
+   ],
+   "size": [
+    47.0,
+    47.0,
+    10.5
+   ],
+   "volume_mm3": 13850,
+   "non_manifold_edges": 0
+  },
+  "P12": {
+   "min": [
+    -51.3,
+    30.5,
+    8.0
+   ],
+   "max": [
+    17.27,
+    102.09,
+    102.41
+   ],
+   "size": [
+    68.57,
+    71.59,
+    94.41
+   ],
+   "volume_mm3": 99272,
+   "non_manifold_edges": 0
+  },
+  "P13": {
+   "min": [
+    -102.0,
+    -28.0,
+    8.0
+   ],
+   "max": [
+    -37.68,
+    28.0,
+    76.7
+   ],
+   "size": [
+    64.32,
+    56.0,
+    68.7
+   ],
+   "volume_mm3": 42377,
+   "non_manifold_edges": 0
+  }
+ },
+ "giochi_mm": {
+  "base-montante": 0.0,
+  "base-portapenne": 0.0,
+  "culla-montante": 0.0,
+  "vano-montante": 0.17,
+  "vano-cuffie": 4.13,
+  "vano-portapenne": 4.83,
+  "vano-culla": 112.67,
+  "tre-montante": 0.17,
+  "tre-cuffie": 4.29,
+  "tre-portapenne": 4.69,
+  "tre-culla": 87.51,
+  "culla-cuffie": 27.47,
+  "culla-penne": 41.76,
+  "occhiali-cuffie": 38.47,
+  "occhiali-culla": 0.27,
+  "occhiali-montante": 7.7,
+  "occhiali-penne": 59.29,
+  "telecomandi-occhiali": 39.12,
+  "telecomandi-culla": 41.92,
+  "telecomandi-cuffie": 10.03,
+  "telecomandi-penne": 43.04,
+  "telecomandi_fra_loro": 4.7,
+  "telecomandi-vano_e_paratie": 0.1,
+  "custodia-paratie": 0.6,
+  "custodia-vano": 0.1,
+  "custodia-cuffie": 21.36,
+  "paratie_fra_loro": 0.25,
+  "telecomandi_sfilati": 10.03,
+  "culla_in_inserimento": 0.17,
+  "telecomandi_sfilati-controller": 23.58,
+  "penne_fianco-vano": 1.04,
+  "penne_fianco_sfilate": 11.49
+ },
+ "montante_dietro_la_guida": 11.76,
+ "largo": {
+  "base": 64.0,
+  "min": 56,
+  "max": 100,
+  "fisso": 70,
+  "scorre": [
+   -51.0,
+   -37.0
+  ],
+  "fermo": 26.0,
+  "centro": [
+   -74.0,
+   0
+  ],
+  "vite": 41.0,
+  "testa": 47.0,
+  "alto": 90.0,
+  "base_min": 200,
+  "giochi_mm": {
+   "56": {
+    "montante": 8.61,
+    "montante_occhiali": 8.61,
+    "controller": 92.71,
+    "occhiali": 88.0,
+    "vite": 0.3,
+    "penne": 0.31
+   },
+   "70": {
+    "montante": 1.62,
+    "montante_occhiali": 1.73,
+    "controller": 88.28,
+    "occhiali": 86.29,
+    "vite": 0.3,
+    "penne": 6.95
+   },
+   "vite-base": 0.0
+  },
+  "massimi": {
+   "telecomando": 100,
+   "freebuds": 100,
+   "regolabile": 72,
+   "tre": 70,
+   "penne": 100,
+   "niente": 100
+  }
+ },
+ "incroci_mm": {
+  "telecomando": {
+   "sinistra": {
+    "cuffie": 11.7,
+    "portapenne": 15.25,
+    "controller": 24.12,
+    "occhiali": 41.52
+   },
+   "destra": {
+    "cuffie": 11.7,
+    "portapenne": 15.25,
+    "controller": 24.15,
+    "occhiali": 41.52
+   }
+  },
+  "freebuds": {
+   "sinistra": {
+    "cuffie": 23.25,
+    "portapenne": 7.46,
+    "controller": 95.45,
+    "occhiali": 106.13
+   },
+   "destra": {
+    "cuffie": 23.25,
+    "portapenne": 7.46,
+    "controller": 95.44,
+    "occhiali": 106.13
+   }
+  },
+  "regolabile": {
+   "sinistra": {
+    "cuffie": 4.13,
+    "portapenne": 1.84,
+    "controller": 86.5,
+    "occhiali": 97.8
+   },
+   "destra": {
+    "cuffie": 4.13,
+    "portapenne": 1.84,
+    "controller": 87.17,
+    "occhiali": 98.86
+   }
+  },
+  "tre": {
+   "sinistra": {
+    "cuffie": 4.29,
+    "portapenne": 1.69,
+    "controller": 23.58,
+    "occhiali": 39.16
+   },
+   "destra": {
+    "cuffie": 4.29,
+    "portapenne": 1.69,
+    "controller": 23.55,
+    "occhiali": 39.16
+   }
+  },
+  "penne": {
+   "sinistra": {
+    "cuffie": 5.54,
+    "portapenne": 13.19,
+    "controller": 22.82,
+    "occhiali": 41.4
+   },
+   "destra": {
+    "cuffie": 5.54,
+    "portapenne": 13.19,
+    "controller": 25.03,
+    "occhiali": 41.18
+   }
+  }
+ },
+ "culla": {
+  "larghezza": 110.0,
+  "spessore_utile": 46.0,
+  "inclinazione_montante": 14.2,
+  "pendenza_fondo": 8.0,
+  "lingua": 40.0,
+  "gioco_lingua": 0.2
+ },
+ "vano": {
+  "interno": [
+   82.0,
+   38.0,
+   40.0
+  ],
+  "inclinazione": 20.0,
+  "spessori": [
+   8.0,
+   13.0,
+   18.0,
+   23.0,
+   28.0,
+   33.0,
+   38.0
+  ],
+  "larghezze": [
+   9.6,
+   15.6,
+   21.6,
+   27.6,
+   33.6,
+   39.6,
+   45.6,
+   51.6,
+   57.6,
+   63.6,
+   69.6,
+   82.0
+  ],
+  "paratia": 2.4,
+  "gioco": 0.2
+ },
+ "davanti": {
+  "moduli": {
+   "telecomando": {
+    "attacco": 0.0,
+    "raggio": 73.6,
+    "montante": 9.0,
+    "montante_occhiali": 11.83,
+    "controller": 97.1,
+    "occhiali": 67.58,
+    "cuffie": 69.07,
+    "fianchi": {
+     "telecomando": 19.11,
+     "freebuds": 13.57,
+     "regolabile": 13.25,
+     "tre": 13.25,
+     "penne": 16.55
+    }
+   },
+   "freebuds": {
+    "attacco": 0.0,
+    "raggio": 85.5,
+    "montante": 11.61,
+    "montante_occhiali": 11.61,
+    "controller": 115.85,
+    "occhiali": 111.97,
+    "cuffie": 75.88,
+    "fianchi": {
+     "telecomando": 12.82,
+     "freebuds": 1.86,
+     "regolabile": 0.0,
+     "tre": 0.0,
+     "penne": 7.93
+    }
+   },
+   "regolabile": {
+    "attacco": 0.0,
+    "raggio": 104.6,
+    "montante": 9.1,
+    "montante_occhiali": 9.1,
+    "controller": 114.23,
+    "occhiali": 109.37,
+    "cuffie": 66.55,
+    "fianchi": {
+     "telecomando": 12.25,
+     "freebuds": 0.0,
+     "regolabile": 0.0,
+     "tre": 0.0,
+     "penne": 3.12
+    }
+   },
+   "tre": {
+    "attacco": 0.0,
+    "raggio": 107.4,
+    "montante": 9.0,
+    "montante_occhiali": 10.26,
+    "controller": 88.91,
+    "occhiali": 65.79,
+    "cuffie": 63.47,
+    "fianchi": {
+     "telecomando": 12.25,
+     "freebuds": 0.0,
+     "regolabile": 0.0,
+     "tre": 0.0,
+     "penne": 2.19
+    }
+   },
+   "penne": {
+    "attacco": 0.0,
+    "raggio": 89.2,
+    "montante": 9.0,
+    "montante_occhiali": 10.26,
+    "controller": 95.98,
+    "occhiali": 66.91,
+    "cuffie": 69.68,
+    "fianchi": {
+     "telecomando": 16.33,
+     "freebuds": 8.31,
+     "regolabile": 3.78,
+     "tre": 3.37,
+     "penne": 13.25
+    }
+   }
+  },
+  "attacco": {
+   "montante": 0.18,
+   "montante_occhiali": 2.99,
+   "fianchi": {
+    "telecomando": 10.98,
+    "freebuds": 10.5,
+    "regolabile": 8.82,
+    "tre": 7.91,
+    "penne": 10.5
+   }
+  },
+  "matrice": [
+   [
+    7.549790126404332e-08,
+    -1.0,
+    0.0,
+    -15.999999046325684
+   ],
+   [
+    1.0,
+    7.549790126404332e-08,
+    0.0,
+    16.999998092651367
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    5.199999809265137
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "bordino_stretto": 0.3
+ },
+ "penne": {
+  "vano": [
+   58.0,
+   36.0,
+   80.0
+  ],
+  "inclinazione": 20.0,
+  "appoggio_raggio_max": 79.2
+ },
+ "tre": {
+  "telecomandi": {
+   "Sky": [
+    49.0,
+    27.5,
+    185.0
+   ],
+   "Fire TV": [
+    38.0,
+    18.1,
+    142.0
+   ],
+   "Telecomando": [
+    37.5,
+    14.3,
+    150.7
+   ]
+  },
+  "tasche": {
+   "Sky": [
+    51.5,
+    30.0,
+    45.0
+   ],
+   "Fire TV": [
+    40.5,
+    20.6,
+    36.0
+   ],
+   "Telecomando": [
+    40.0,
+    16.8,
+    36.0
+   ]
+  },
+  "inclinazione": 20.0,
+  "rialzo": 22.0,
+  "parete": 2.6,
+  "trafori": 22,
+  "appoggio_raggio_max": 98.3
+ }
+}

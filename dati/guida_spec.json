@@ -7,25 +7,21 @@
   "viewer_bg": "#1b1f27"
  },
  "header": {
-  "eyebrow": "Stand Controller PS5 · controller, cuffie, penne, telecomando e FreeBuds 3",
-  "h1": "Un controller, una vite, due moduli.",
-  "intro_html": "<b>Il supporto per due controller PS5 diventa uno stand da scrivania.</b> Il braccio basso non c'è più: al suo posto un portapenne a celle di Voronoi, con il fondo filettato che si avvita dentro la base. Sui due fianchi del montante scorrono, in una guida a coda di rondine, due moduli appoggiati alla base: da una parte il porta-telecomando, dall'altra la culla della custodia delle <b>HUAWEI FreeBuds 3</b>. Dietro il montante resta libero lo spazio per le cuffie appese al gancio. Il braccio alto per il controller e il gancio restano quelli dell'originale; il montante è fissato alla base con due viti da sotto.",
+  "eyebrow": "Stand Controller PS5 · da comporre",
+  "h1": "Scegli cosa va davanti e ai lati.",
+  "intro_html": "<b>Uno stand da scrivania a moduli.</b> Davanti un controller o gli occhiali, dietro le cuffie, un portapenne largo quanto vuoi o un altro modulo. A sinistra e a destra scegli tu il modulo, anche lo stesso su tutti e due i lati: vista 3D, passaggi e lista di stampa si aggiornano.",
   "facts": [
    {
-    "value": "Ø190 × 252 mm",
-    "label": "ingombro"
+    "value": "{pezzi}",
+    "label": "pezzi con le scelte attuali"
    },
    {
     "value": "2 viti 4 × 20",
     "label": "autofilettanti a testa svasata"
    },
    {
-    "value": "Ø41 × 2,5",
-    "label": "vite sul fondo del portapenne"
-   },
-   {
-    "value": "Ø60,9 × 21,8",
-    "label": "custodia FreeBuds 3"
+    "value": "niente colla",
+    "label": "moduli a coda di rondine"
    }
   ]
  },
@@ -33,8 +29,8 @@
   "yaw": 2.45,
   "pitch": 0.38
  },
- "caption": "Vista dal davanti. Il controller va sul braccio in alto, i due moduli sui fianchi del montante.",
- "model_note_html": "<span class='badge'>Quote del modello</span><p>Basamento Ø190 mm (l'originale è Ø180), montante alto 248,8 mm e largo 68,6 mm come l'originale. Portapenne a botte Ø45–48 × 90 mm, vano profondo 80 mm, parete forata a celle di Voronoi. Porta-telecomando 42,5 × 43,8 × 62 mm per un telecomando 37,5 × 14,3 × 150,7 mm, inclinato di 20° verso l'esterno. Porta-FreeBuds 69 × 32,8 × 34 mm per una custodia Ø60,9 × 21,8 mm (scheda Huawei): tasca Ø62 × 23 mm.</p>",
+ "caption": "Vista dal davanti. Cambia i moduli con le scelte in cima alla pagina.",
+ "model_note_html": "<span class='badge'>Quote del modello</span><p>Base del diametro scelto, spessa 8 mm; montante alto 248,8 mm. Vano regolabile 82 × 38 × 40 mm, porta tre telecomandi 96,4 × 78,1 × 79,7 mm, culla per occhiali larga 110 mm.</p>",
  "groups": {
   "Basamento": {
    "color": "#4f8f7a"
@@ -45,11 +41,14 @@
   "Portapenne": {
    "color": "#d9a441"
   },
-  "Telecomando": {
-   "color": "#b8665a"
+  "Occhiali": {
+   "color": "#4aa3b5"
   },
-  "Culla": {
+  "Moduli": {
    "color": "#8a6fb0"
+  },
+  "Paratie": {
+   "color": "#d9793a"
   }
  },
  "parts": [
@@ -57,15 +56,53 @@
    "id": "P01",
    "label": "Basamento",
    "group": "Basamento",
-   "file": "stl/P01_Base.stl",
+   "file": "stl/P01_Base_Occhiali.stl",
    "print": "base",
    "mode": "mesh",
-   "max_triangles": 14000,
-   "note_html": "<p>La base originale allargata da Ø180 a Ø190 mm, spessa 8 mm. La sede del tenone è 29,1 × 64,8 × 5,3 mm: 0,1 mm di gioco per lato e 0,3 mm in più di profondità, e resta tutta sotto il piede del montante, quindi non si vede. Due fori svasati per le viti sotto il piede e, davanti, la madrevite incassata Ø41,8 profonda 6 mm in cui si avvita il portapenne (sotto restano 2 mm di fondo). Il resto del piano è liscio: la sede della vecchia culla non c'è più.</p>"
+   "max_triangles": 300,
+   "matrix": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>La base, spessa 8 mm, del diametro che scegli in cima alla pagina: il pulsante STL genera la misura scritta lì. Cambia solo il bordo: sede del montante, fori svasati per le viti e madrevite del portapenne restano dove sono, uguali per tutte le misure.</p>",
+   "tiles": {
+    "file": "dati/base_libera.json",
+    "radial": 97.5,
+    "view_triangles": 6000,
+    "slide": [
+     -51.0,
+     -37.0
+    ],
+    "base": 240,
+    "min": 200,
+    "max": 400
+   }
   },
   {
    "id": "P02",
-   "label": "Montante",
+   "label": "Montante per controller",
    "group": "Montante",
    "file": "stl/P02_Sostegno.stl",
    "print": "colonna",
@@ -105,98 +142,1067 @@
    "note_html": "<p>Il supporto originale senza il braccio basso: il taglio segue la linea del montante fra i due tratti rimasti. Il tenone in fondo è ristretto di 2 mm per lato rispetto all'originale (28,9 × 64,6 × 5 mm): la spalla del piede appoggia sulla base tutto attorno e copre i bordi della sede. Sul fianco che in stampa sta sul piatto il gradino del tenone è a 45°, così non c'è sbalzo. Davanti al tenone, nel piede pieno, due fori guida Ø3,3 profondi 16 mm per le viti. Su ciascun fianco una guida a coda di rondine per i moduli: larga 10 mm in faccia e 14,6 mm sul fondo, profonda 4 mm, a X −17. In basso è chiusa a 18 mm dalla base; in alto esce dal bordo anteriore del montante, fra 105 e 140 mm.</p>"
   },
   {
+   "id": "P02O",
+   "label": "Montante per occhiali",
+   "group": "Montante",
+   "file": "stl/P02_Sostegno_Occhiali.stl",
+   "print": "colonna_o",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     17.7984
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     34.2951
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     127.3916
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>Il montante senza il braccio del controller. Al suo posto, sulla faccia inclinata di 14,2°, c'è una guida a coda di rondine chiusa in basso. Tenone, fori per le viti, guide sui fianchi e gancio per le cuffie sono uguali.</p>"
+  },
+  {
    "id": "P03",
    "label": "Portapenne",
    "group": "Portapenne",
-   "file": "stl/P03_Portapenne.stl",
+   "file": "stl/P03_Portapenne_Largo.stl",
    "print": "portapenne",
    "mode": "mesh",
-   "max_triangles": 16000,
-   "assembled_bounds": [
+   "max_triangles": 9000,
+   "matrix": [
     [
-     -87.5,
-     -39.51
+     1.0,
+     0.0,
+     0.0,
+     -74.0
     ],
     [
-     -24.0,
-     24.0
+     0.0,
+     1.0,
+     0.0,
+     0.0
     ],
     [
-     2.3,
-     98.0
+     0.0,
+     0.0,
+     1.0,
+     8.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
     ]
    ],
-   "note_html": "<p>A botte: Ø45 al piede e in cima, Ø48 a metà, alto 90 mm sopra la base. Parete da 2,2 mm forata a celle di Voronoi (passo 7,5 mm, nervature da 2 mm) fra 15,5 e 83,5 mm dal piede; sotto resta piena, così le punte delle penne non escono, e in cima c'è un bordo pieno da 3 mm (foro Ø39). Il fondo è la vite: Ø41 × 5,7 mm, piena, sotto una spalla piana che appoggia sulla base. Il vano interno parte 2 mm sopra la base ed è profondo 88 mm. Montato resta a 2 mm dal montante.</p>"
+   "note_html": "<p>Alto 90 mm, del diametro scelto in cima alla pagina: il pulsante STL genera quella misura. Sul fondo ha un foro con un bordino, che la testa della vite tiene fermo; foro e bordino sono uguali per ogni diametro. Montato può girare.</p>",
+   "tiles": {
+    "file": "dati/portapenne_libero.json",
+    "radial": 26.0,
+    "base": 64,
+    "min": 56,
+    "max": 100,
+    "center": [
+     -74.0,
+     0
+    ]
+   },
+   "alt": {
+    "file": "stl/P03_Portapenne_Largo_Liscio.stl",
+    "tiles": "dati/portapenne_liscio_libero.json"
+   }
   },
   {
-   "id": "P04",
-   "label": "Porta-telecomando",
-   "group": "Telecomando",
+   "id": "P11",
+   "label": "Vite del portapenne",
+   "group": "Portapenne",
+   "file": "stl/P11_Vite_Portapenne.stl",
+   "print": "vite",
+   "mode": "mesh",
+   "max_triangles": 9000,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -74.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     -0.0
+    ],
+    [
+     0.0,
+     -0.0,
+     -1.0,
+     12.5
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>Si infila dall'alto dentro il portapenne, passa dal bordino e si avvita nella base. È la stessa per tutti i diametri: per cambiare portapenne basta svitarla. Il taglio sulla testa si gira con una moneta grande o un righello.</p>"
+  },
+  {
+   "id": "P06",
+   "label": "Portaocchiali",
+   "group": "Occhiali",
+   "file": "stl/P06_Portaocchiali.stl",
+   "print": "occhiali",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     0.0,
+     0.969571,
+     0.244809,
+     6.305
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -0.244809,
+     0.969571,
+     175.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>Per occhiali piegati: i cerchi appoggiano sul fondo ai lati del rilievo, che entra sotto il ponte e li tiene al centro. Il fondo scende verso lo schienale, quindi gli occhiali ci si appoggiano da soli.</p>"
+  },
+  {
+   "id": "P13",
+   "label": "Attacco frontale",
+   "group": "Montante",
+   "file": "stl/P13_Attacco_Frontale.stl",
+   "print": "attacco",
+   "mode": "mesh",
+   "max_triangles": 7000,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     8.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>Prende il posto del portapenne: la stessa vite, dall'alto, lo stringe alla base. Il retro è piatto e resta a filo del montante, quindi non può girare e guarda sempre in avanti. Davanti ha la stessa guida a coda di rondine dei fianchi.</p>"
+  },
+  {
+   "id": "P04S",
+   "label": "Porta-telecomando · sinistra",
+   "group": "Moduli",
    "file": "stl/P04_Portatelecomando.stl",
    "print": "telecomando",
    "mode": "mesh",
    "max_triangles": 6000,
-   "assembled_bounds": [
+   "matrix": [
     [
-     -38.25,
-     4.25
+     1,
+     0,
+     0,
+     0
     ],
     [
-     30.5,
-     74.28
+     0,
+     1,
+     0,
+     0
     ],
     [
-     8.0,
-     70.0
+     0,
+     0,
+     1,
+     8
+    ],
+    [
+     0,
+     0,
+     0,
+     1
     ]
    ],
-   "note_html": "<p>Una tasca per il telecomando (39 × 15,3 mm dentro, 0,5 mm di gioco per lato, profonda 55 mm) inclinata di 20° verso l'esterno, unita a una piastra da 3 mm che appoggia sul fianco del montante. Dietro la piastra c'è la lingua a coda di rondine, lunga 49,5 mm, con 0,2 mm di gioco per lato e sul fondo. Il modulo appoggia sulla base; la lingua si ferma 0,5 mm sopra la battuta in fondo alla guida, così il peso lo porta il piano. Va sul fianco +Y; sull'altro c'è il porta-FreeBuds.</p>"
+   "note_html": "<p>Una tasca per un telecomando 37,5 × 14,3 mm (0,5 mm di gioco per lato, profonda 55 mm), inclinata di 20° verso l'esterno. Va su entrambi i lati: a destra si gira di mezzo giro.</p>"
   },
   {
-   "id": "P05",
-   "label": "Porta-FreeBuds",
-   "group": "Culla",
+   "id": "P05S",
+   "label": "Porta-FreeBuds · sinistra",
+   "group": "Moduli",
    "file": "stl/P05_Porta_FreeBuds.stl",
    "print": "culla",
    "mode": "mesh",
    "max_triangles": 6000,
-   "assembled_bounds": [
+   "matrix": [
     [
-     -51.5,
-     17.5
+     -1,
+     0,
+     0,
+     -34
     ],
     [
-     -63.3,
-     -30.5
+     0,
+     -1,
+     0,
+     0
     ],
     [
-     8.0,
-     42.0
+     0,
+     0,
+     1,
+     8
+    ],
+    [
+     0,
+     0,
+     0,
+     1
     ]
    ],
-   "note_html": "<p>Una culla per la custodia delle FreeBuds 3, in piedi con le facce parallele al montante: tasca Ø62 × 23 mm con il fondo 2 mm sopra la base, alta 34 mm, sponda esterna da 2,8 mm con un intaglio a U (raggio 17 mm) che lascia la custodia in vista. Il lato verso il montante è una piastra da 3 mm con dietro la lingua a coda di rondine (0,2 mm di gioco), lunga 23,5 mm. Appoggia sulla base, sul fianco −Y, dalla parte opposta al telecomando.</p>"
+   "note_html": "<p>Una culla per la custodia delle FreeBuds 3, in piedi con le facce parallele al montante: tasca Ø62 × 23 mm, con un intaglio a U verso l'esterno. Va su entrambi i lati: a sinistra si gira di mezzo giro.</p>"
+  },
+  {
+   "id": "P07S",
+   "label": "Vano regolabile · sinistra",
+   "group": "Moduli",
+   "file": "stl/P07_Vano_Regolabile.stl",
+   "print": "vano",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     8.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note_html": "<p>Vano 82 × 38 × 40 mm con scanalature ogni 5 mm sui fianchi (paratia lunga) e ogni 6 mm sulle pareti lunghe (paratie corte). Va su entrambi i lati, girandolo di mezzo giro.</p>"
+  },
+  {
+   "id": "P08S",
+   "label": "Paratia lunga · sinistra",
+   "group": "Paratie",
+   "file": "stl/P08_Paratia_Spessore.stl",
+   "print": "paratie",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -17.0
+    ],
+    [
+     0.0,
+     0.34202,
+     -0.939693,
+     64.5592
+    ],
+    [
+     0.0,
+     0.939693,
+     0.34202,
+     15.2833
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note_html": "<p>Divide il vano per spessore. Il pettine in basso scavalca le paratie corte in qualunque posizione.</p>"
+  },
+  {
+   "id": "P09S1",
+   "label": "Paratia corta · sinistra",
+   "group": "Paratie",
+   "file": "stl/P09_Paratia_Larghezza.stl",
+   "print": "paratie",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     -48.2
+    ],
+    [
+     0.939693,
+     0.34202,
+     0.0,
+     39.5164
+    ],
+    [
+     -0.34202,
+     0.939693,
+     0.0,
+     24.3981
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note_html": "<p>Regola la larghezza del vano, di 6 mm in 6 mm.</p>"
+  },
+  {
+   "id": "P09S2",
+   "label": "Paratia corta · sinistra",
+   "group": "Paratie",
+   "file": "stl/P09_Paratia_Larghezza.stl",
+   "print": "paratie",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     17.799999999999997
+    ],
+    [
+     0.939693,
+     0.34202,
+     0.0,
+     39.5164
+    ],
+    [
+     -0.34202,
+     0.939693,
+     0.0,
+     24.3981
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note_html": "<p>Regola la larghezza del vano, di 6 mm in 6 mm.</p>"
+  },
+  {
+   "id": "P10S",
+   "label": "Porta tre telecomandi · sinistra",
+   "group": "Moduli",
+   "file": "stl/P10_Porta_Tre_Telecomandi.stl",
+   "print": "tre",
+   "mode": "mesh",
+   "max_triangles": 8000,
+   "matrix": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     8
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>Un pezzo unico dalla forma continua, senza spigoli, con tre tasche su misura: dietro, rialzati di 22 mm e affiancati, il Fire TV e il terzo telecomando; davanti Sky. È inclinato di 20° verso l'esterno e davanti è più stretto, così non esce dal bordo della base. I bordi sono tondi, davanti il bordo scende per il pollice. Di base è liscio; con l'interruttore Fori, accanto alla scelta, si passa alla versione coi fori. È spostato in avanti per stare lontano dalle cuffie: sinistra e destra sono due file, uno lo specchio dell'altro.</p>",
+   "alt": {
+    "file": "stl/P10_Porta_Tre_Telecomandi_Traforato.stl"
+   }
+  },
+  {
+   "id": "P12S",
+   "label": "Portapenne da fianco · sinistra",
+   "group": "Moduli",
+   "file": "stl/P12_Portapenne_Fianco.stl",
+   "print": "penne",
+   "mode": "mesh",
+   "max_triangles": 8000,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     8.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>Un portapenne da agganciare al fianco: vano 58 × 36 × 80 mm, inclinato di 20° verso l'esterno. Va su entrambi i lati girandolo di mezzo giro.</p>",
+   "alt": {
+    "file": "stl/P12_Portapenne_Fianco_Liscio.stl"
+   }
+  },
+  {
+   "id": "P04D",
+   "label": "Porta-telecomando · destra",
+   "group": "Moduli",
+   "file": "stl/P04_Portatelecomando.stl",
+   "print": "telecomando",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     -1,
+     0,
+     0,
+     -34
+    ],
+    [
+     0,
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     8
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>Una tasca per un telecomando 37,5 × 14,3 mm (0,5 mm di gioco per lato, profonda 55 mm), inclinata di 20° verso l'esterno. Va su entrambi i lati: a destra si gira di mezzo giro.</p>"
+  },
+  {
+   "id": "P05D",
+   "label": "Porta-FreeBuds · destra",
+   "group": "Moduli",
+   "file": "stl/P05_Porta_FreeBuds.stl",
+   "print": "culla",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     8
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>Una culla per la custodia delle FreeBuds 3, in piedi con le facce parallele al montante: tasca Ø62 × 23 mm, con un intaglio a U verso l'esterno. Va su entrambi i lati: a sinistra si gira di mezzo giro.</p>"
+  },
+  {
+   "id": "P07D",
+   "label": "Vano regolabile · destra",
+   "group": "Moduli",
+   "file": "stl/P07_Vano_Regolabile.stl",
+   "print": "vano",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -34.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     8.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>Vano 82 × 38 × 40 mm con scanalature ogni 5 mm sui fianchi (paratia lunga) e ogni 6 mm sulle pareti lunghe (paratie corte). Va su entrambi i lati, girandolo di mezzo giro.</p>"
+  },
+  {
+   "id": "P08D",
+   "label": "Paratia lunga · destra",
+   "group": "Paratie",
+   "file": "stl/P08_Paratia_Spessore.stl",
+   "print": "paratie",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -17.0
+    ],
+    [
+     0.0,
+     -0.34202,
+     0.939693,
+     -64.5592
+    ],
+    [
+     0.0,
+     0.939693,
+     0.34202,
+     15.2833
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>Divide il vano per spessore. Il pettine in basso scavalca le paratie corte in qualunque posizione.</p>"
+  },
+  {
+   "id": "P09D1",
+   "label": "Paratia corta · destra",
+   "group": "Paratie",
+   "file": "stl/P09_Paratia_Larghezza.stl",
+   "print": "paratie",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     -0.0,
+     -0.0,
+     -1.0,
+     14.2
+    ],
+    [
+     -0.939693,
+     -0.34202,
+     0.0,
+     -39.5164
+    ],
+    [
+     -0.34202,
+     0.939693,
+     0.0,
+     24.3981
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>Regola la larghezza del vano, di 6 mm in 6 mm.</p>"
+  },
+  {
+   "id": "P09D2",
+   "label": "Paratia corta · destra",
+   "group": "Paratie",
+   "file": "stl/P09_Paratia_Larghezza.stl",
+   "print": "paratie",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     -0.0,
+     -0.0,
+     -1.0,
+     -51.8
+    ],
+    [
+     -0.939693,
+     -0.34202,
+     0.0,
+     -39.5164
+    ],
+    [
+     -0.34202,
+     0.939693,
+     0.0,
+     24.3981
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>Regola la larghezza del vano, di 6 mm in 6 mm.</p>"
+  },
+  {
+   "id": "P10D",
+   "label": "Porta tre telecomandi · destra",
+   "group": "Moduli",
+   "file": "stl/P10_Porta_Tre_Telecomandi_Destra.stl",
+   "print": "tre",
+   "mode": "mesh",
+   "max_triangles": 8000,
+   "matrix": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     8
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "note_html": "<p>Un pezzo unico dalla forma continua, senza spigoli, con tre tasche su misura: dietro, rialzati di 22 mm e affiancati, il Fire TV e il terzo telecomando; davanti Sky. È inclinato di 20° verso l'esterno e davanti è più stretto, così non esce dal bordo della base. I bordi sono tondi, davanti il bordo scende per il pollice. Di base è liscio; con l'interruttore Fori, accanto alla scelta, si passa alla versione coi fori. È spostato in avanti per stare lontano dalle cuffie: sinistra e destra sono due file, uno lo specchio dell'altro.</p>",
+   "alt": {
+    "file": "stl/P10_Porta_Tre_Telecomandi_Destra_Traforato.stl"
+   }
+  },
+  {
+   "id": "P12D",
+   "label": "Portapenne da fianco · destra",
+   "group": "Moduli",
+   "file": "stl/P12_Portapenne_Fianco.stl",
+   "print": "penne",
+   "mode": "mesh",
+   "max_triangles": 8000,
+   "matrix": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     -34.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     8.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note_html": "<p>Un portapenne da agganciare al fianco: vano 58 × 36 × 80 mm, inclinato di 20° verso l'esterno. Va su entrambi i lati girandolo di mezzo giro.</p>",
+   "alt": {
+    "file": "stl/P12_Portapenne_Fianco_Liscio.stl"
+   }
+  },
+  {
+   "id": "P04F",
+   "label": "Porta-telecomando · centro",
+   "group": "Moduli",
+   "file": "stl/P04_Portatelecomando.stl",
+   "print": "telecomando",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     7.549790126404332e-08,
+     -1.0,
+     0.0,
+     -15.999999046325684
+    ],
+    [
+     1.0,
+     7.549790126404332e-08,
+     0.0,
+     16.999998092651367
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     13.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note_html": "<p>Una tasca per un telecomando 37,5 × 14,3 mm (0,5 mm di gioco per lato, profonda 55 mm), inclinata di 20° verso l'esterno. Va su entrambi i lati: a destra si gira di mezzo giro.</p>"
+  },
+  {
+   "id": "P05F",
+   "label": "Porta-FreeBuds · centro",
+   "group": "Moduli",
+   "file": "stl/P05_Porta_FreeBuds.stl",
+   "print": "culla",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     -7.549790126404332e-08,
+     1.0,
+     0.0,
+     -16.000001613254327
+    ],
+    [
+     -1.0,
+     -7.549790126404332e-08,
+     0.0,
+     -17.000001907348633
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     13.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note_html": "<p>Una culla per la custodia delle FreeBuds 3, in piedi con le facce parallele al montante: tasca Ø62 × 23 mm, con un intaglio a U verso l'esterno. Va su entrambi i lati: a sinistra si gira di mezzo giro.</p>"
+  },
+  {
+   "id": "P07F",
+   "label": "Vano regolabile · centro",
+   "group": "Moduli",
+   "file": "stl/P07_Vano_Regolabile.stl",
+   "print": "vano",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     7.549790126404332e-08,
+     -1.0,
+     0.0,
+     -15.999999046325684
+    ],
+    [
+     1.0,
+     7.549790126404332e-08,
+     0.0,
+     16.999998092651367
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     13.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note_html": "<p>Vano 82 × 38 × 40 mm con scanalature ogni 5 mm sui fianchi (paratia lunga) e ogni 6 mm sulle pareti lunghe (paratie corte). Va su entrambi i lati, girandolo di mezzo giro.</p>"
+  },
+  {
+   "id": "P08F",
+   "label": "Paratia lunga · centro",
+   "group": "Paratie",
+   "file": "stl/P08_Paratia_Spessore.stl",
+   "print": "paratie",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     7.549790126404332e-08,
+     -0.34202,
+     0.939693,
+     -80.55920032979
+    ],
+    [
+     1.0,
+     2.5821792190328096e-08,
+     -7.094484933251266e-08,
+     2.966735474473126e-06
+    ],
+    [
+     0.0,
+     0.939693,
+     0.34202,
+     20.483299809265137
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note_html": "<p>Divide il vano per spessore. Il pettine in basso scavalca le paratie corte in qualunque posizione.</p>"
+  },
+  {
+   "id": "P09F1",
+   "label": "Paratia corta · centro",
+   "group": "Paratie",
+   "file": "stl/P09_Paratia_Larghezza.stl",
+   "print": "paratie",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     -0.939693,
+     -0.34202,
+     7.549790126404332e-08,
+     -55.51640268532452
+    ],
+    [
+     7.094484933251266e-08,
+     2.5821792190328096e-08,
+     1.0,
+     -31.19999892394337
+    ],
+    [
+     -0.34202,
+     0.939693,
+     0.0,
+     29.598099809265136
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note_html": "<p>Regola la larghezza del vano, di 6 mm in 6 mm.</p>"
+  },
+  {
+   "id": "P09F2",
+   "label": "Paratia corta · centro",
+   "group": "Paratie",
+   "file": "stl/P09_Paratia_Larghezza.stl",
+   "print": "paratie",
+   "mode": "mesh",
+   "max_triangles": 6000,
+   "matrix": [
+    [
+     -0.939693,
+     -0.34202,
+     7.549790126404332e-08,
+     -55.51639770246304
+    ],
+    [
+     7.094484933251266e-08,
+     2.5821792190328096e-08,
+     1.0,
+     34.80000107605663
+    ],
+    [
+     -0.34202,
+     0.939693,
+     0.0,
+     29.598099809265136
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note_html": "<p>Regola la larghezza del vano, di 6 mm in 6 mm.</p>"
+  },
+  {
+   "id": "P10F",
+   "label": "Porta tre telecomandi · centro",
+   "group": "Moduli",
+   "file": "stl/P10_Porta_Tre_Telecomandi.stl",
+   "print": "tre",
+   "mode": "mesh",
+   "max_triangles": 8000,
+   "matrix": [
+    [
+     7.549790126404332e-08,
+     -1.0,
+     0.0,
+     -15.999999046325684
+    ],
+    [
+     1.0,
+     7.549790126404332e-08,
+     0.0,
+     16.999998092651367
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     13.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note_html": "<p>Un pezzo unico dalla forma continua, senza spigoli, con tre tasche su misura: dietro, rialzati di 22 mm e affiancati, il Fire TV e il terzo telecomando; davanti Sky. È inclinato di 20° verso l'esterno e davanti è più stretto, così non esce dal bordo della base. I bordi sono tondi, davanti il bordo scende per il pollice. Di base è liscio; con l'interruttore Fori, accanto alla scelta, si passa alla versione coi fori. È spostato in avanti per stare lontano dalle cuffie: sinistra e destra sono due file, uno lo specchio dell'altro.</p>",
+   "alt": {
+    "file": "stl/P10_Porta_Tre_Telecomandi_Traforato.stl"
+   }
   }
  ],
  "steps_section": {
   "eyebrow": "01 / Montaggio",
-  "h2": "Infila, fissa, avvita, aggancia, appoggia.",
-  "intro_html": "Davanti è il lato del portapenne e del controller; dietro, sotto il gancio, restano libere le cuffie. Serve un cacciavite a croce e due viti autofilettanti a testa svasata 4 × 20 mm; niente colla. Il portapenne si avvita a mano e i due moduli scorrono nelle guide dei fianchi senza attrezzi."
+  "h2": "Infila, fissa, avvita, aggancia.",
+  "intro_html": "Davanti è il lato del portapenne; sinistra e destra si intendono guardando da lì. Serve un cacciavite a croce e due viti autofilettanti a testa svasata 4 × 20 mm; niente colla."
  },
  "steps": [
   {
    "title": "Infila il montante nel basamento",
    "short": "tenone nella sede · dall'alto",
-   "text": "Tieni il montante con il braccio verso la madrevite e il gancio delle cuffie verso il retro. Infila il tenone nella sede rettangolare della base fino in battuta: la spalla del montante appoggia sul piano tutto attorno e copre la sede. Il gioco è di 0,1 mm per lato: se è duro, passa lo spigolo basso del tenone con un taglierino. Il fissaggio lo fanno le viti del passaggio dopo.",
+   "text": "Tieni il montante con il davanti verso la madrevite e il gancio delle cuffie verso il retro. Infila il tenone nella sede rettangolare della base fino in battuta: la spalla del montante appoggia sul piano tutto attorno e copre la sede. Il gioco è di 0,1 mm per lato: se è duro, passa lo spigolo basso del tenone con un taglierino. Il fissaggio lo fanno le viti del passaggio dopo.",
    "parts": [
     "P01",
-    "P02"
+    "P02",
+    "P02O"
    ],
    "built": [
     "P01",
-    "P02"
+    "P02",
+    "P02O"
    ],
    "moving": [
-    "P02"
+    "P02",
+    "P02O"
    ],
    "dir": [
     0,
@@ -211,17 +1217,19 @@
    "text": "Appoggia lo stand su un fianco, su un panno. Da sotto la base infila nei due fori svasati, davanti alla sede, due viti autofilettanti a testa svasata 4 × 20 mm (per plastica o legno) e avvitale a mano nei fori guida del montante, finché la testa entra a filo nella svasatura. Non stringere col trapano: in 12 mm di filetto nel PETG basta che la vite sia ferma.",
    "parts": [
     "P01",
-    "P02"
+    "P02",
+    "P02O"
    ],
    "built": [
     "P01",
-    "P02"
+    "P02",
+    "P02O"
    ]
   },
   {
-   "title": "Avvita il portapenne",
-   "short": "orario · poco più di 2 giri",
-   "text": "Infila la vite sul fondo del portapenne nella madrevite davanti al montante e gira in senso orario: bastano poco più di due giri (5,7 mm di vite, passo 2,5) perché la spalla del portapenne si appoggi sulla base. Stringi a mano senza forzare: fra il bordo e il montante restano 2 mm.",
+   "title": "Appoggia il portapenne",
+   "short": "sulla madrevite della base",
+   "text": "Metti il portapenne davanti al montante, con il foro del fondo sopra la filettatura della base.",
    "parts": [
     "P01",
     "P03"
@@ -229,6 +1237,7 @@
    "built": [
     "P01",
     "P02",
+    "P02O",
     "P03"
    ],
    "moving": [
@@ -239,101 +1248,1421 @@
     0,
     1
    ],
-   "travel": 40
+   "travel": 40,
+   "when": {
+    "centro": "penne"
+   }
   },
   {
-   "title": "Aggancia il porta-FreeBuds",
-   "short": "dall'alto nella guida · fianco −Y",
-   "text": "Sul fianco opposto a quello del telecomando, porta la lingua dietro la culla sopra la guida, dove esce dal bordo anteriore del montante (fra 10 e 14 cm di altezza), con l'intaglio a U verso l'esterno, e falla scendere lungo la guida finché la culla appoggia sulla base. Se il controller è già sul braccio, toglilo prima.",
+   "title": "Avvita la vite dall'alto",
+   "short": "dentro il portapenne",
+   "text": "Cala la vite nel portapenne con il filetto in giù e gira in senso orario con una moneta grande o un righello nel taglio, finché si ferma sul fondo della filettatura. La testa resta 0,3 mm sopra il bordino: il portapenne non si sfila e può girare.",
    "parts": [
-    "P02",
-    "P05"
+    "P01",
+    "P03",
+    "P11"
    ],
    "built": [
     "P01",
     "P02",
+    "P02O",
     "P03",
-    "P05"
+    "P11"
    ],
    "moving": [
-    "P05"
+    "P11"
    ],
    "dir": [
     0,
     0,
     1
    ],
-   "travel": 120
+   "travel": 130,
+   "when": {
+    "centro": "penne"
+   }
   },
   {
-   "title": "Aggancia il porta-telecomando",
-   "short": "dall'alto nella guida · fianco +Y",
-   "text": "Sull'altro fianco fai lo stesso con il porta-telecomando: lingua dall'alto, dove la guida esce dal bordo anteriore del montante, tasca verso l'esterno, giù finché appoggia sulla base. Infila il telecomando con i tasti in alto: si appoggia inclinato di 20° e la cima passa 2 cm fuori dal controller.",
+   "title": "Appoggia l'attacco frontale",
+   "short": "retro piatto contro il montante",
+   "text": "Metti il foro del piede sopra la filettatura della base, con la colonnina a filo del montante: così la guida guarda dritta in avanti e l'attacco non può girare.",
    "parts": [
-    "P02",
-    "P04"
+    "P01",
+    "P13"
    ],
    "built": [
     "P01",
     "P02",
+    "P02O",
     "P03",
-    "P05",
-    "P04"
+    "P11",
+    "P13"
    ],
    "moving": [
-    "P04"
+    "P13"
    ],
    "dir": [
     0,
     0,
     1
    ],
-   "travel": 120
+   "travel": 40,
+   "when": {
+    "centro": [
+     "telecomando",
+     "freebuds",
+     "regolabile",
+     "tre"
+    ]
+   }
   },
   {
-   "title": "Metti la custodia nella culla",
-   "short": "in piedi · facce verso il montante",
-   "text": "Infila la custodia delle FreeBuds 3 in piedi nel porta-FreeBuds, con il coperchio in alto e le facce parallele al montante. Restano 0,55 mm di gioco attorno e 0,6 mm per lato in spessore; la metà alta della custodia sporge e si prende con due dita. Il controller va sul braccio in alto e le cuffie sul gancio: dietro il montante non c'è più niente sotto.",
+   "title": "Stringi la vite dall'alto",
+   "short": "blocca l'attacco",
+   "text": "Infila la vite nel piede con il filetto in giù e stringila con una moneta grande o un righello nel taglio. Qui il bordino è più alto che nel portapenne, quindi la testa lo stringe davvero.",
    "parts": [
     "P01",
-    "P02",
-    "P03",
-    "P04",
-    "P05"
+    "P13",
+    "P11"
    ],
    "built": [
     "P01",
     "P02",
+    "P02O",
     "P03",
-    "P04",
-    "P05"
-   ]
+    "P11",
+    "P13"
+   ],
+   "moving": [
+    "P11"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 100,
+   "when": {
+    "centro": [
+     "telecomando",
+     "freebuds",
+     "regolabile",
+     "tre"
+    ]
+   }
+  },
+  {
+   "title": "Infila il portaocchiali",
+   "short": "dall'alto nella guida frontale",
+   "text": "Porta la lingua dietro lo schienale sopra la guida, dove il montante arretra, e falla scendere lungo la faccia inclinata finché si ferma sul fondo.",
+   "parts": [
+    "P02O",
+    "P06"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06"
+   ],
+   "moving": [
+    "P06"
+   ],
+   "dir": [
+    0.244809,
+    0.0,
+    0.969571
+   ],
+   "travel": 70,
+   "when": {
+    "davanti": "occhiali"
+   }
+  },
+  {
+   "title": "Aggancia il porta-telecomando a sinistra",
+   "short": "dall'alto nella guida",
+   "text": "Guardando dal davanti, sul fianco sinistro: porta la lingua sopra la guida, dove esce dal bordo anteriore del montante, e falla scendere finché il modulo appoggia sulla base. Se il controller è già sul braccio, toglilo prima.",
+   "parts": [
+    "P02",
+    "P02O",
+    "P04S"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S"
+   ],
+   "moving": [
+    "P04S"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "sinistra": "telecomando"
+   }
+  },
+  {
+   "title": "Aggancia il porta-FreeBuds a sinistra",
+   "short": "dall'alto nella guida",
+   "text": "Guardando dal davanti, sul fianco sinistro: porta la lingua sopra la guida, dove esce dal bordo anteriore del montante, e falla scendere finché il modulo appoggia sulla base. Se il controller è già sul braccio, toglilo prima.",
+   "parts": [
+    "P02",
+    "P02O",
+    "P05S"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S"
+   ],
+   "moving": [
+    "P05S"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "sinistra": "freebuds"
+   }
+  },
+  {
+   "title": "Aggancia il vano regolabile a sinistra",
+   "short": "dall'alto nella guida",
+   "text": "Guardando dal davanti, sul fianco sinistro: porta la lingua sopra la guida, dove esce dal bordo anteriore del montante, e falla scendere finché il modulo appoggia sulla base. Se il controller è già sul braccio, toglilo prima.",
+   "parts": [
+    "P02",
+    "P02O",
+    "P07S"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S"
+   ],
+   "moving": [
+    "P07S"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "sinistra": "regolabile"
+   }
+  },
+  {
+   "title": "Aggancia il porta-telecomandi a sinistra",
+   "short": "dall'alto nella guida",
+   "text": "Guardando dal davanti, sul fianco sinistro: porta la lingua sopra la guida, dove esce dal bordo anteriore del montante, e falla scendere finché il modulo appoggia sulla base. Se il controller è già sul braccio, toglilo prima.",
+   "parts": [
+    "P02",
+    "P02O",
+    "P10S"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S"
+   ],
+   "moving": [
+    "P10S"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "sinistra": "tre"
+   }
+  },
+  {
+   "title": "Aggancia il portapenne da fianco a sinistra",
+   "short": "dall'alto nella guida",
+   "text": "Guardando dal davanti, sul fianco sinistro: porta la lingua sopra la guida, dove esce dal bordo anteriore del montante, e falla scendere finché il modulo appoggia sulla base. Se il controller è già sul braccio, toglilo prima.",
+   "parts": [
+    "P02",
+    "P02O",
+    "P12S"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S"
+   ],
+   "moving": [
+    "P12S"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "sinistra": "penne"
+   }
+  },
+  {
+   "title": "Regola il vano a sinistra",
+   "short": "prima le corte, poi la lunga",
+   "text": "Metti una paratia corta per lato dell'oggetto, poi la lunga nella prima coppia di scanalature oltre l'oggetto, con il pettine in basso. Nella vista è regolato per la custodia delle FreeBuds 3. Se l'oggetto è largo quasi quanto il vano, lascia fuori le corte.",
+   "parts": [
+    "P07S",
+    "P08S",
+    "P09S1",
+    "P09S2"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2"
+   ],
+   "moving": [
+    "P08S",
+    "P09S1",
+    "P09S2"
+   ],
+   "dir": [
+    -0.0,
+    0.34202,
+    0.939693
+   ],
+   "travel": 60,
+   "when": {
+    "sinistra": "regolabile"
+   }
+  },
+  {
+   "title": "Aggancia il porta-telecomando a destra",
+   "short": "dall'alto nella guida",
+   "text": "Guardando dal davanti, sul fianco destro: porta la lingua sopra la guida, dove esce dal bordo anteriore del montante, e falla scendere finché il modulo appoggia sulla base. Se il controller è già sul braccio, toglilo prima.",
+   "parts": [
+    "P02",
+    "P02O",
+    "P04D"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D"
+   ],
+   "moving": [
+    "P04D"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "destra": "telecomando"
+   }
+  },
+  {
+   "title": "Aggancia il porta-FreeBuds a destra",
+   "short": "dall'alto nella guida",
+   "text": "Guardando dal davanti, sul fianco destro: porta la lingua sopra la guida, dove esce dal bordo anteriore del montante, e falla scendere finché il modulo appoggia sulla base. Se il controller è già sul braccio, toglilo prima.",
+   "parts": [
+    "P02",
+    "P02O",
+    "P05D"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D"
+   ],
+   "moving": [
+    "P05D"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "destra": "freebuds"
+   }
+  },
+  {
+   "title": "Aggancia il vano regolabile a destra",
+   "short": "dall'alto nella guida",
+   "text": "Guardando dal davanti, sul fianco destro: porta la lingua sopra la guida, dove esce dal bordo anteriore del montante, e falla scendere finché il modulo appoggia sulla base. Se il controller è già sul braccio, toglilo prima.",
+   "parts": [
+    "P02",
+    "P02O",
+    "P07D"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D",
+    "P07D"
+   ],
+   "moving": [
+    "P07D"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "destra": "regolabile"
+   }
+  },
+  {
+   "title": "Aggancia il porta-telecomandi a destra",
+   "short": "dall'alto nella guida",
+   "text": "Guardando dal davanti, sul fianco destro: porta la lingua sopra la guida, dove esce dal bordo anteriore del montante, e falla scendere finché il modulo appoggia sulla base. Se il controller è già sul braccio, toglilo prima.",
+   "parts": [
+    "P02",
+    "P02O",
+    "P10D"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D",
+    "P07D",
+    "P10D"
+   ],
+   "moving": [
+    "P10D"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "destra": "tre"
+   }
+  },
+  {
+   "title": "Aggancia il portapenne da fianco a destra",
+   "short": "dall'alto nella guida",
+   "text": "Guardando dal davanti, sul fianco destro: porta la lingua sopra la guida, dove esce dal bordo anteriore del montante, e falla scendere finché il modulo appoggia sulla base. Se il controller è già sul braccio, toglilo prima.",
+   "parts": [
+    "P02",
+    "P02O",
+    "P12D"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D",
+    "P07D",
+    "P10D",
+    "P12D"
+   ],
+   "moving": [
+    "P12D"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "destra": "penne"
+   }
+  },
+  {
+   "title": "Regola il vano a destra",
+   "short": "prima le corte, poi la lunga",
+   "text": "Metti una paratia corta per lato dell'oggetto, poi la lunga nella prima coppia di scanalature oltre l'oggetto, con il pettine in basso. Nella vista è regolato per la custodia delle FreeBuds 3. Se l'oggetto è largo quasi quanto il vano, lascia fuori le corte.",
+   "parts": [
+    "P07D",
+    "P08D",
+    "P09D1",
+    "P09D2"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D",
+    "P07D",
+    "P10D",
+    "P12D",
+    "P08D",
+    "P09D1",
+    "P09D2"
+   ],
+   "moving": [
+    "P08D",
+    "P09D1",
+    "P09D2"
+   ],
+   "dir": [
+    -0.0,
+    -0.34202,
+    0.939693
+   ],
+   "travel": 60,
+   "when": {
+    "destra": "regolabile"
+   }
+  },
+  {
+   "title": "Aggancia il porta-telecomando davanti",
+   "short": "dall'alto nella guida",
+   "text": "Porta la lingua sopra la guida dell'attacco frontale e falla scendere finché il modulo appoggia sul piede e copre la vite.",
+   "parts": [
+    "P13",
+    "P04F"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D",
+    "P07D",
+    "P10D",
+    "P12D",
+    "P08D",
+    "P09D1",
+    "P09D2",
+    "P04F"
+   ],
+   "moving": [
+    "P04F"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "centro": "telecomando"
+   }
+  },
+  {
+   "title": "Aggancia il porta-FreeBuds davanti",
+   "short": "dall'alto nella guida",
+   "text": "Porta la lingua sopra la guida dell'attacco frontale e falla scendere finché il modulo appoggia sul piede e copre la vite.",
+   "parts": [
+    "P13",
+    "P05F"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D",
+    "P07D",
+    "P10D",
+    "P12D",
+    "P08D",
+    "P09D1",
+    "P09D2",
+    "P04F",
+    "P05F"
+   ],
+   "moving": [
+    "P05F"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "centro": "freebuds"
+   }
+  },
+  {
+   "title": "Aggancia il vano regolabile davanti",
+   "short": "dall'alto nella guida",
+   "text": "Porta la lingua sopra la guida dell'attacco frontale e falla scendere finché il modulo appoggia sul piede e copre la vite.",
+   "parts": [
+    "P13",
+    "P07F"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D",
+    "P07D",
+    "P10D",
+    "P12D",
+    "P08D",
+    "P09D1",
+    "P09D2",
+    "P04F",
+    "P05F",
+    "P07F"
+   ],
+   "moving": [
+    "P07F"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "centro": "regolabile"
+   }
+  },
+  {
+   "title": "Aggancia il porta-telecomandi davanti",
+   "short": "dall'alto nella guida",
+   "text": "Porta la lingua sopra la guida dell'attacco frontale e falla scendere finché il modulo appoggia sul piede e copre la vite.",
+   "parts": [
+    "P13",
+    "P10F"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D",
+    "P07D",
+    "P10D",
+    "P12D",
+    "P08D",
+    "P09D1",
+    "P09D2",
+    "P04F",
+    "P05F",
+    "P07F",
+    "P10F"
+   ],
+   "moving": [
+    "P10F"
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 120,
+   "when": {
+    "centro": "tre"
+   }
+  },
+  {
+   "title": "Regola il vano davanti",
+   "short": "prima le corte, poi la lunga",
+   "text": "Metti una paratia corta per lato dell'oggetto, poi la lunga nella prima coppia di scanalature oltre l'oggetto, con il pettine in basso. Nella vista è regolato per la custodia delle FreeBuds 3. Se l'oggetto è largo quasi quanto il vano, lascia fuori le corte.",
+   "parts": [
+    "P07F",
+    "P08F",
+    "P09F1",
+    "P09F2"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D",
+    "P07D",
+    "P10D",
+    "P12D",
+    "P08D",
+    "P09D1",
+    "P09D2",
+    "P04F",
+    "P05F",
+    "P07F",
+    "P10F",
+    "P08F",
+    "P09F1",
+    "P09F2"
+   ],
+   "moving": [
+    "P08F",
+    "P09F1",
+    "P09F2"
+   ],
+   "dir": [
+    -0.34202,
+    -0.0,
+    0.939693
+   ],
+   "travel": 60,
+   "when": {
+    "centro": "regolabile"
+   }
+  },
+  {
+   "title": "Appoggia gli occhiali",
+   "short": "piegati · lenti in avanti",
+   "text": "Occhiali piegati, aste verso lo schienale, ponte sopra il rilievo. Se vuoi proteggere la montatura, incolla una striscia di feltro sottile sul fondo.",
+   "parts": [
+    "P06",
+    "ACC_Occhiali"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D",
+    "P07D",
+    "P10D",
+    "P12D",
+    "P08D",
+    "P09D1",
+    "P09D2",
+    "P04F",
+    "P05F",
+    "P07F",
+    "P10F",
+    "P08F",
+    "P09F1",
+    "P09F2",
+    "ACC_Occhiali"
+   ],
+   "moving": [
+    "ACC_Occhiali"
+   ],
+   "dir": [
+    0.244809,
+    0.0,
+    0.969571
+   ],
+   "travel": 60,
+   "when": {
+    "davanti": "occhiali"
+   }
+  },
+  {
+   "title": "Infila i telecomandi a sinistra",
+   "short": "i due piccoli dietro · Sky davanti",
+   "text": "Fire TV e il terzo vanno nelle due tasche dietro, quelle rialzate; Sky davanti. Tasti verso l'esterno. Ogni tasca ha 2,5 mm di gioco: entrano ed escono senza forzare.",
+   "parts": [
+    "P10S",
+    "ACC_Sky_tre_S",
+    "ACC_Sky_tasti_tre_S",
+    "ACC_Sky_tasti_1_tre_S",
+    "ACC_Sky_tasti_2_tre_S",
+    "ACC_FireTV_tre_S",
+    "ACC_FireTV_tasti_tre_S",
+    "ACC_Terzo_tre_S",
+    "ACC_Terzo_tasti_tre_S",
+    "ACC_Terzo_tasti_1_tre_S"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D",
+    "P07D",
+    "P10D",
+    "P12D",
+    "P08D",
+    "P09D1",
+    "P09D2",
+    "P04F",
+    "P05F",
+    "P07F",
+    "P10F",
+    "P08F",
+    "P09F1",
+    "P09F2",
+    "ACC_Occhiali",
+    "ACC_Sky_tre_S",
+    "ACC_Sky_tasti_tre_S",
+    "ACC_Sky_tasti_1_tre_S",
+    "ACC_Sky_tasti_2_tre_S",
+    "ACC_FireTV_tre_S",
+    "ACC_FireTV_tasti_tre_S",
+    "ACC_Terzo_tre_S",
+    "ACC_Terzo_tasti_tre_S",
+    "ACC_Terzo_tasti_1_tre_S"
+   ],
+   "moving": [
+    "ACC_Sky_tre_S",
+    "ACC_Sky_tasti_tre_S",
+    "ACC_Sky_tasti_1_tre_S",
+    "ACC_Sky_tasti_2_tre_S",
+    "ACC_FireTV_tre_S",
+    "ACC_FireTV_tasti_tre_S",
+    "ACC_Terzo_tre_S",
+    "ACC_Terzo_tasti_tre_S",
+    "ACC_Terzo_tasti_1_tre_S"
+   ],
+   "dir": [
+    0,
+    0.3420201433256687,
+    0.9396926207859084
+   ],
+   "travel": 90,
+   "when": {
+    "sinistra": "tre"
+   }
+  },
+  {
+   "title": "Infila i telecomandi a destra",
+   "short": "i due piccoli dietro · Sky davanti",
+   "text": "Fire TV e il terzo vanno nelle due tasche dietro, quelle rialzate; Sky davanti. Tasti verso l'esterno. Ogni tasca ha 2,5 mm di gioco: entrano ed escono senza forzare.",
+   "parts": [
+    "P10D",
+    "ACC_Sky_tre_D",
+    "ACC_Sky_tasti_tre_D",
+    "ACC_Sky_tasti_1_tre_D",
+    "ACC_Sky_tasti_2_tre_D",
+    "ACC_FireTV_tre_D",
+    "ACC_FireTV_tasti_tre_D",
+    "ACC_Terzo_tre_D",
+    "ACC_Terzo_tasti_tre_D",
+    "ACC_Terzo_tasti_1_tre_D"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D",
+    "P07D",
+    "P10D",
+    "P12D",
+    "P08D",
+    "P09D1",
+    "P09D2",
+    "P04F",
+    "P05F",
+    "P07F",
+    "P10F",
+    "P08F",
+    "P09F1",
+    "P09F2",
+    "ACC_Occhiali",
+    "ACC_Sky_tre_S",
+    "ACC_Sky_tasti_tre_S",
+    "ACC_Sky_tasti_1_tre_S",
+    "ACC_Sky_tasti_2_tre_S",
+    "ACC_FireTV_tre_S",
+    "ACC_FireTV_tasti_tre_S",
+    "ACC_Terzo_tre_S",
+    "ACC_Terzo_tasti_tre_S",
+    "ACC_Terzo_tasti_1_tre_S",
+    "ACC_Sky_tre_D",
+    "ACC_Sky_tasti_tre_D",
+    "ACC_Sky_tasti_1_tre_D",
+    "ACC_Sky_tasti_2_tre_D",
+    "ACC_FireTV_tre_D",
+    "ACC_FireTV_tasti_tre_D",
+    "ACC_Terzo_tre_D",
+    "ACC_Terzo_tasti_tre_D",
+    "ACC_Terzo_tasti_1_tre_D"
+   ],
+   "moving": [
+    "ACC_Sky_tre_D",
+    "ACC_Sky_tasti_tre_D",
+    "ACC_Sky_tasti_1_tre_D",
+    "ACC_Sky_tasti_2_tre_D",
+    "ACC_FireTV_tre_D",
+    "ACC_FireTV_tasti_tre_D",
+    "ACC_Terzo_tre_D",
+    "ACC_Terzo_tasti_tre_D",
+    "ACC_Terzo_tasti_1_tre_D"
+   ],
+   "dir": [
+    0,
+    -0.3420201433256687,
+    0.9396926207859084
+   ],
+   "travel": 90,
+   "when": {
+    "destra": "tre"
+   }
+  },
+  {
+   "title": "Infila i telecomandi davanti",
+   "short": "i due piccoli dietro · Sky davanti",
+   "text": "Fire TV e il terzo vanno nelle due tasche dietro, quelle rialzate; Sky davanti. Tasti verso l'esterno. Ogni tasca ha 2,5 mm di gioco: entrano ed escono senza forzare.",
+   "parts": [
+    "P10F",
+    "ACC_Sky_tre_F",
+    "ACC_Sky_tasti_tre_F",
+    "ACC_Sky_tasti_1_tre_F",
+    "ACC_Sky_tasti_2_tre_F",
+    "ACC_FireTV_tre_F",
+    "ACC_FireTV_tasti_tre_F",
+    "ACC_Terzo_tre_F",
+    "ACC_Terzo_tasti_tre_F",
+    "ACC_Terzo_tasti_1_tre_F"
+   ],
+   "built": [
+    "P01",
+    "P02",
+    "P02O",
+    "P03",
+    "P11",
+    "P13",
+    "P06",
+    "P04S",
+    "P05S",
+    "P07S",
+    "P10S",
+    "P12S",
+    "P08S",
+    "P09S1",
+    "P09S2",
+    "P04D",
+    "P05D",
+    "P07D",
+    "P10D",
+    "P12D",
+    "P08D",
+    "P09D1",
+    "P09D2",
+    "P04F",
+    "P05F",
+    "P07F",
+    "P10F",
+    "P08F",
+    "P09F1",
+    "P09F2",
+    "ACC_Occhiali",
+    "ACC_Sky_tre_S",
+    "ACC_Sky_tasti_tre_S",
+    "ACC_Sky_tasti_1_tre_S",
+    "ACC_Sky_tasti_2_tre_S",
+    "ACC_FireTV_tre_S",
+    "ACC_FireTV_tasti_tre_S",
+    "ACC_Terzo_tre_S",
+    "ACC_Terzo_tasti_tre_S",
+    "ACC_Terzo_tasti_1_tre_S",
+    "ACC_Sky_tre_D",
+    "ACC_Sky_tasti_tre_D",
+    "ACC_Sky_tasti_1_tre_D",
+    "ACC_Sky_tasti_2_tre_D",
+    "ACC_FireTV_tre_D",
+    "ACC_FireTV_tasti_tre_D",
+    "ACC_Terzo_tre_D",
+    "ACC_Terzo_tasti_tre_D",
+    "ACC_Terzo_tasti_1_tre_D",
+    "ACC_Sky_tre_F",
+    "ACC_Sky_tasti_tre_F",
+    "ACC_Sky_tasti_1_tre_F",
+    "ACC_Sky_tasti_2_tre_F",
+    "ACC_FireTV_tre_F",
+    "ACC_FireTV_tasti_tre_F",
+    "ACC_Terzo_tre_F",
+    "ACC_Terzo_tasti_tre_F",
+    "ACC_Terzo_tasti_1_tre_F"
+   ],
+   "moving": [
+    "ACC_Sky_tre_F",
+    "ACC_Sky_tasti_tre_F",
+    "ACC_Sky_tasti_1_tre_F",
+    "ACC_Sky_tasti_2_tre_F",
+    "ACC_FireTV_tre_F",
+    "ACC_FireTV_tasti_tre_F",
+    "ACC_Terzo_tre_F",
+    "ACC_Terzo_tasti_tre_F",
+    "ACC_Terzo_tasti_1_tre_F"
+   ],
+   "dir": [
+    -0.3420201433256687,
+    0,
+    0.9396926207859084
+   ],
+   "travel": 90,
+   "when": {
+    "centro": "tre"
+   }
   }
  ],
  "map": {
   "eyebrow": "02 / Sigle",
-  "h2": "Cinque pezzi.",
+  "h2": "{Pezzi_parola} pezzi.",
   "cards": [
    {
-    "title": "Stand · vista di lato",
-    "columns": 5,
-    "top_label": "Fianco +Y",
-    "bottom_label": "Fianco −Y",
+    "title": "Stand e controller",
+    "columns": 4,
     "ids": [
-     "P04",
-     "P03",
      "P02",
-     "P01",
-     "P05"
+     "P03",
+     "P11",
+     "P01"
     ],
-    "note_html": "P03 sta davanti, avvitato dentro P01. P02 si infila al centro di P01 ed è fissato con due viti da sotto. P04 e P05 scorrono nelle guide sui due fianchi di P02 e appoggiano su P01."
+    "when": {
+     "davanti": "controller",
+     "centro": "penne"
+    }
+   },
+   {
+    "title": "Stand e controller",
+    "columns": 4,
+    "ids": [
+     "P02",
+     "P13",
+     "P11",
+     "P01"
+    ],
+    "when": {
+     "davanti": "controller",
+     "centro": [
+      "telecomando",
+      "freebuds",
+      "regolabile",
+      "tre"
+     ]
+    }
+   },
+   {
+    "title": "Stand e occhiali",
+    "columns": 5,
+    "ids": [
+     "P06",
+     "P02O",
+     "P03",
+     "P11",
+     "P01"
+    ],
+    "when": {
+     "davanti": "occhiali",
+     "centro": "penne"
+    }
+   },
+   {
+    "title": "Stand e occhiali",
+    "columns": 5,
+    "ids": [
+     "P06",
+     "P02O",
+     "P13",
+     "P11",
+     "P01"
+    ],
+    "when": {
+     "davanti": "occhiali",
+     "centro": [
+      "telecomando",
+      "freebuds",
+      "regolabile",
+      "tre"
+     ]
+    }
+   },
+   {
+    "title": "Sinistra",
+    "columns": 1,
+    "ids": [
+     "P04S"
+    ],
+    "when": {
+     "sinistra": "telecomando"
+    },
+    "note_html": "Guardando lo stand dal davanti."
+   },
+   {
+    "title": "Sinistra",
+    "columns": 1,
+    "ids": [
+     "P05S"
+    ],
+    "when": {
+     "sinistra": "freebuds"
+    },
+    "note_html": "Guardando lo stand dal davanti."
+   },
+   {
+    "title": "Sinistra",
+    "columns": 4,
+    "ids": [
+     "P07S",
+     "P08S",
+     "P09S1",
+     "P09S2"
+    ],
+    "when": {
+     "sinistra": "regolabile"
+    },
+    "note_html": "Guardando lo stand dal davanti."
+   },
+   {
+    "title": "Sinistra",
+    "columns": 1,
+    "ids": [
+     "P10S"
+    ],
+    "when": {
+     "sinistra": "tre"
+    },
+    "note_html": "Guardando lo stand dal davanti."
+   },
+   {
+    "title": "Sinistra",
+    "columns": 1,
+    "ids": [
+     "P12S"
+    ],
+    "when": {
+     "sinistra": "penne"
+    },
+    "note_html": "Guardando lo stand dal davanti."
+   },
+   {
+    "title": "Destra",
+    "columns": 1,
+    "ids": [
+     "P04D"
+    ],
+    "when": {
+     "destra": "telecomando"
+    },
+    "note_html": "Guardando lo stand dal davanti."
+   },
+   {
+    "title": "Destra",
+    "columns": 1,
+    "ids": [
+     "P05D"
+    ],
+    "when": {
+     "destra": "freebuds"
+    },
+    "note_html": "Guardando lo stand dal davanti."
+   },
+   {
+    "title": "Destra",
+    "columns": 4,
+    "ids": [
+     "P07D",
+     "P08D",
+     "P09D1",
+     "P09D2"
+    ],
+    "when": {
+     "destra": "regolabile"
+    },
+    "note_html": "Guardando lo stand dal davanti."
+   },
+   {
+    "title": "Destra",
+    "columns": 1,
+    "ids": [
+     "P10D"
+    ],
+    "when": {
+     "destra": "tre"
+    },
+    "note_html": "Guardando lo stand dal davanti."
+   },
+   {
+    "title": "Destra",
+    "columns": 1,
+    "ids": [
+     "P12D"
+    ],
+    "when": {
+     "destra": "penne"
+    },
+    "note_html": "Guardando lo stand dal davanti."
+   },
+   {
+    "title": "Davanti",
+    "columns": 1,
+    "ids": [
+     "P04F"
+    ],
+    "when": {
+     "centro": "telecomando"
+    },
+    "note_html": "Sull'attacco frontale P13."
+   },
+   {
+    "title": "Davanti",
+    "columns": 1,
+    "ids": [
+     "P05F"
+    ],
+    "when": {
+     "centro": "freebuds"
+    },
+    "note_html": "Sull'attacco frontale P13."
+   },
+   {
+    "title": "Davanti",
+    "columns": 4,
+    "ids": [
+     "P07F",
+     "P08F",
+     "P09F1",
+     "P09F2"
+    ],
+    "when": {
+     "centro": "regolabile"
+    },
+    "note_html": "Sull'attacco frontale P13."
+   },
+   {
+    "title": "Davanti",
+    "columns": 1,
+    "ids": [
+     "P10F"
+    ],
+    "when": {
+     "centro": "tre"
+    },
+    "note_html": "Sull'attacco frontale P13."
    }
   ]
  },
  "print": {
   "eyebrow": "03 / Stampa",
-  "h2": "Cinque stampe, senza supporti.",
-  "common_html": "<b>Profilo comune:</b> ugello 0,4 mm, strato 0,20 mm, 2 pareti, 15% di riempimento a griglia, 5 strati sopra e 3 sotto, niente supporti. Sono i valori dei 3mf originali (Bambu P1S); su Kobra S1 con PETG sono un <b>punto di partenza da verificare</b>, così come i nuovi pezzi, che non sono ancora stati stampati. STL in millimetri, scala 100%, già appoggiati a Z = 0 e orientati per la stampa.",
+  "h2": "{stampe} stampe, senza supporti.",
   "profiles": [
    {
     "key": "base",
@@ -357,15 +2686,15 @@
      ],
      [
       "Ingombro",
-      "190 × 190 × 8 mm"
+      "il diametro scelto × 8 mm"
      ]
     ],
-    "why": "Stampata piatta, la madrevite e la sede del tenone sono aperte verso l'alto: niente ponti né sbalzi, e il passo da 2,5 mm è ben definito anche a 0,20 mm di strato. 3 pareti al posto di 2 attorno alla madrevite e sotto il suo fondo da 2 mm. I fori svasati per le viti sono sul lato del piatto: la svasatura a 45° si stampa senza supporti.",
+    "why": "Stampata piatta, la madrevite e la sede del tenone sono aperte verso l'alto: niente ponti né sbalzi, e il passo da 2,5 mm è ben definito anche a 0,20 mm di strato. 3 pareti al posto di 2 attorno alla madrevite e sotto il suo fondo da 2 mm. I fori svasati per le viti sono sul lato del piatto: la svasatura a 45° si stampa senza supporti. Con un diametro vicino a quello del piatto centrala e togli brim e skirt.",
     "summary": "piatta · 3 pareti · senza supporti"
    },
    {
     "key": "colonna",
-    "title": "P02 · montante",
+    "title": "P02 · montante per controller",
     "rows": [
      [
       "Orientamento",
@@ -392,16 +2721,16 @@
     "summary": "sdraiato · 4 pareti · in diagonale sul piatto"
    },
    {
-    "key": "portapenne",
-    "title": "P03 · portapenne",
+    "key": "colonna_o",
+    "title": "P02O · montante per occhiali",
     "rows": [
      [
       "Orientamento",
-      "in piedi, vite sul piatto"
+      "sdraiato sul fianco, come nel 3mf"
      ],
      [
       "Pareti",
-      "2"
+      "4"
      ],
      [
       "Riempimento",
@@ -413,11 +2742,151 @@
      ],
      [
       "Ingombro",
-      "48 × 48 × 95,7 mm"
+      "145,2 × 248,8 × 68,6 mm"
      ]
     ],
-    "why": "In piedi la vite esce rotonda e senza ponti, e i fori di Voronoi non hanno bisogno di supporti: il loro cielo è un arco largo al massimo pochi millimetri, che si stampa a ponte. Le nervature da 2 mm sono piene già con 2 pareti. Sopra la vite la spalla sporge di 1,7 mm in orizzontale: si stampa senza supporti. La punta della vite è smussata a 45° contro l'effetto zampa d'elefante; se il primo strato si allarga comunque, attiva la compensazione nello slicer.",
-    "summary": "in piedi · vite sul piatto · senza supporti"
+    "why": "Sdraiato, il montante è un profilo estruso: nessuno sbalzo e strati lungo tutta la lunghezza, quindi niente punti deboli quando il controller carica il braccio. 4 pareti al posto di 2 perché attorno ai fori guida delle viti ci sia 1,7 mm di plastica piena in cui la vite fa il filetto. I fori guida vengono orizzontali, quindi un po' ovali in alto: alla vite autofilettante non dà fastidio. I 248,8 mm stanno appena nel piatto da 250: mettilo in diagonale per avere margine per il brim. Le guide del telecomando stanno sulle due facce grandi: sul lato del piatto il fondo della guida è un ponte di 14,6 mm, sul lato in alto i fianchi a coda di rondine sporgono di 30°; nessuna delle due chiede supporti. Il tenone ristretto sporge di 5 mm dal fondo del montante: sul lato del piatto il gradino è a 45°, dall'altro è sopra, quindi niente sbalzi. Anche la guida frontale resta orizzontale: il suo fianco in alto è uno sbalzo di soli 4 mm.",
+    "summary": "sdraiato · 4 pareti · in diagonale sul piatto"
+   },
+   {
+    "key": "portapenne",
+    "title": "P03 · portapenne",
+    "rows": [
+     [
+      "Orientamento",
+      "in piedi, fondo sul piatto"
+     ],
+     [
+      "Pareti",
+      "3"
+     ],
+     [
+      "Riempimento",
+      "15% griglia"
+     ],
+     [
+      "Supporti",
+      "no"
+     ],
+     [
+      "Ingombro",
+      "Ø 64 × 90 mm, o il diametro scelto"
+     ]
+    ],
+    "why": "La parete è verticale e il cielo dei fori è largo pochi millimetri: niente supporti.",
+    "summary": "in piedi, fondo sul piatto · 3 pareti · senza supporti"
+   },
+   {
+    "key": "vite",
+    "title": "P11 · vite del portapenne",
+    "rows": [
+     [
+      "Orientamento",
+      "capovolta, testa sul piatto e filetto in su"
+     ],
+     [
+      "Pareti",
+      "3"
+     ],
+     [
+      "Riempimento",
+      "15% griglia"
+     ],
+     [
+      "Supporti",
+      "no"
+     ],
+     [
+      "Ingombro",
+      "47 × 47 × 10,5 mm"
+     ]
+    ],
+    "why": "Con la testa sul piatto non ci sono sbalzi; il taglio è largo 3,6 mm e si chiude a ponte.",
+    "summary": "capovolta, testa sul piatto e filetto in su · 3 pareti · senza supporti"
+   },
+   {
+    "key": "attacco",
+    "title": "P13 · attacco frontale",
+    "rows": [
+     [
+      "Orientamento",
+      "in piedi, piede sul piatto"
+     ],
+     [
+      "Pareti",
+      "3"
+     ],
+     [
+      "Riempimento",
+      "15% griglia"
+     ],
+     [
+      "Supporti",
+      "no"
+     ],
+     [
+      "Ingombro",
+      "64,3 × 56 × 68,7 mm"
+     ]
+    ],
+    "why": "La guida è verticale e aperta in alto: nessuno sbalzo. 3 pareti e almeno il 25% di riempimento, perché la colonnina porta il peso del modulo.",
+    "summary": "in piedi, piede sul piatto · 3 pareti · senza supporti"
+   },
+   {
+    "key": "penne",
+    "title": "P12 · portapenne da fianco",
+    "rows": [
+     [
+      "Orientamento",
+      "in piedi, fondo sul piatto"
+     ],
+     [
+      "Pareti",
+      "3"
+     ],
+     [
+      "Riempimento",
+      "15% griglia"
+     ],
+     [
+      "Supporti",
+      "no"
+     ],
+     [
+      "Ingombro",
+      "68,6 × 71,6 × 94,4 mm"
+     ]
+    ],
+    "why": "È inclinato di 20° e sotto il fondo è pieno fino al piatto: niente supporti.",
+    "summary": "in piedi, fondo sul piatto · 3 pareti · senza supporti"
+   },
+   {
+    "key": "occhiali",
+    "title": "P06 · portaocchiali",
+    "rows": [
+     [
+      "Orientamento",
+      "in piedi, fondo sul piatto"
+     ],
+     [
+      "Pareti",
+      "3"
+     ],
+     [
+      "Riempimento",
+      "15% griglia"
+     ],
+     [
+      "Supporti",
+      "no"
+     ],
+     [
+      "Ingombro",
+      "110 × 57 × 45 mm"
+     ]
+    ],
+    "why": "La lingua è un profilo verticale che parte dal piatto, come lo schienale e il labbro: nessuno sbalzo.",
+    "summary": "in piedi, fondo sul piatto · 3 pareti · senza supporti"
    },
    {
     "key": "telecomando",
@@ -474,9 +2943,94 @@
     ],
     "why": "In piedi la tasca cilindrica si stampa come un arco aperto in alto, senza ponti, e la lingua a coda di rondine è un profilo verticale come quella del porta-telecomando. 3 pareti perché la lingua sia tutta plastica piena.",
     "summary": "in piedi · 3 pareti · senza supporti"
+   },
+   {
+    "key": "vano",
+    "title": "P07 · vano regolabile",
+    "rows": [
+     [
+      "Orientamento",
+      "in piedi, fondo sul piatto"
+     ],
+     [
+      "Pareti",
+      "3"
+     ],
+     [
+      "Riempimento",
+      "15% griglia"
+     ],
+     [
+      "Supporti",
+      "no"
+     ],
+     [
+      "Ingombro",
+      "90 × 62,3 × 54,4 mm"
+     ]
+    ],
+    "why": "Le pareti sono inclinate di 20° e le scanalature corrono lungo le pareti: si stampano senza supporti. Sotto la lingua lo smusso è a 45°.",
+    "summary": "in piedi, fondo sul piatto · 3 pareti · senza supporti"
+   },
+   {
+    "key": "tre",
+    "title": "P10 · porta tre telecomandi",
+    "rows": [
+     [
+      "Orientamento",
+      "in piedi, fondo sul piatto"
+     ],
+     [
+      "Pareti",
+      "3"
+     ],
+     [
+      "Riempimento",
+      "15% griglia"
+     ],
+     [
+      "Supporti",
+      "no"
+     ],
+     [
+      "Ingombro",
+      "96,4 × 78,1 × 79,7 mm"
+     ]
+    ],
+    "why": "Le pareti sono inclinate di 20°, sotto i fondi il pezzo è pieno fino al piatto: niente supporti, nemmeno nella versione coi fori.",
+    "summary": "in piedi, fondo sul piatto · 3 pareti · senza supporti"
+   },
+   {
+    "key": "paratie",
+    "title": "P08 e P09 · paratie",
+    "rows": [
+     [
+      "Orientamento",
+      "sdraiate"
+     ],
+     [
+      "Pareti",
+      "3"
+     ],
+     [
+      "Riempimento",
+      "15% griglia"
+     ],
+     [
+      "Supporti",
+      "no"
+     ],
+     [
+      "Ingombro",
+      "la più grande 84,9 × 45 × 2,4 mm"
+     ]
+    ],
+    "why": "Sdraiate gli strati corrono lungo i denti del pettine, che così non si spezzano. Il gioco nelle scanalature è di 0,2 mm per lato.",
+    "summary": "sdraiate · 3 pareti · senza supporti"
    }
   ],
-  "note_html": "Il filetto ha 0,4 mm di gioco sul raggio, pensato per il PETG su un diametro grande. Se è troppo duro o troppo lasco cambia <code>TH_GAP</code> in <code>blender/costruisci.py</code> e rigenera: conviene provarlo prima stampando solo i primi 10 mm della base e del portapenne. La sede del tenone ha 0,1 mm di gioco per lato (<code>SLOT_GAP</code>). Lo stesso per la coda di rondine: 0,2 mm di gioco per lato (<code>DT_GAP</code>). Se scorre dura, ripassa i fianchi della lingua con carta vetrata prima di cambiare il modello."
+  "common_html": "<b>Profilo comune:</b> PETG, ugello 0,4 mm, strato 0,20 mm, 5 strati sopra e 3 sotto, niente supporti. È un <b>punto di partenza da verificare</b>: portapenne largo con la sua vite, portaocchiali, vano regolabile, portapenne da fianco, attacco frontale, porta tre telecomandi e base allargata non sono ancora stati stampati. STL in millimetri, scala 100%, già orientati.",
+  "note_html": "Il filetto ha 0,4 mm di gioco sul raggio, pensato per il PETG su un diametro grande. Se è troppo duro o troppo lasco cambia <code>TH_GAP</code> in <code>blender/costruisci.py</code> e rigenera: conviene provarlo prima stampando solo i primi 10 mm della base e del portapenne. La sede del tenone ha 0,1 mm di gioco per lato (<code>SLOT_GAP</code>). Lo stesso per la coda di rondine: 0,2 mm di gioco per lato (<code>DT_GAP</code>). Se scorre dura, ripassa i fianchi della lingua con carta vetrata prima di cambiare il modello. Per le paratie il gioco è <code>PA_GAP</code> in <code>blender/costruisci_occhiali.py</code>: prova prima un vano solo."
  },
  "notes": {
   "eyebrow": "04 / Giunti",
@@ -484,20 +3038,86 @@
   "nav": "Giunti",
   "cards": [
    {
-    "title": "Sezione del filetto",
-    "html": "<p>Filetto destro trapezoidale a 60°: vite Ø41 sul fondo del portapenne, passo 2,5 mm, profondità 1,25 mm, lunga 5,7 mm con la punta smussata a 45°. La madrevite è incassata nella base: stessa forma allargata di 0,4 mm sul raggio, profonda 6 mm, con un invito a 45° alla bocca. La vite non tocca il fondo della madrevite (0,3 mm): il portapenne si ferma con la spalla sul piano della base.</p><svg viewBox='0 0 420 260' role='img' aria-label='Sezione di vite e madrevite, quote in mm' style='width:100%;height:auto'><rect width='420' height='260' fill='#fff'/><rect x='20' y='150' width='380' height='80' fill='#cfe3dc'/><rect x='136' y='150' width='148' height='60' fill='#fff'/><text x='28' y='222' font-size='13' fill='#1b1f27' font-weight='700'>P01 · base, 8 mm</text><text x='292' y='202' font-size='12' fill='#1b1f27'>fondo 2 mm</text><path d='M60 150 L60 40 L360 40 L360 150 L292 150 L292 150 Z' fill='#f3e1b6'/><text x='70' y='62' font-size='13' fill='#1b1f27' font-weight='700'>P03 · portapenne</text><rect x='142' y='150' width='136' height='57' fill='#f3e1b6' stroke='#d9a441' stroke-width='1.5'/><g stroke='#d9a441' stroke-width='1.4' fill='none'><path d='M142 200 l-6 -5 l0 -10 l6 -5 M142 175 l-6 -5 l0 -10 l6 -5'/><path d='M278 200 l6 -5 l0 -10 l6 -5 M278 175 l6 -5 l0 -10 l6 -5'/></g><g stroke='#4f8f7a' stroke-width='1.4' fill='none'><path d='M136 150 L136 210 L284 210 L284 150'/></g><text x='168' y='182' font-size='13' fill='#1b1f27' font-weight='700'>vite Ø41</text><text x='158' y='198' font-size='12' fill='#1b1f27'>5,7 · passo 2,5</text><line x1='300' y1='150' x2='410' y2='150' stroke='#1b1f27' stroke-dasharray='5 3'/><text x='300' y='142' font-size='12' fill='#1b1f27'>spalla sul piano</text><text x='292' y='170' font-size='12' fill='#1b1f27'>madrevite 6 mm</text><text x='292' y='186' font-size='12' fill='#1b1f27'>gioco 0,4</text></svg>"
+    "title": "La vite del portapenne",
+    "html": "<p>Vite Ø41 mm, passo 2,5, lunga 6 mm sotto il piano della base. Attraversa il fondo del portapenne e si ferma sul fondo della filettatura prima di stringere il bordino: resta un filo d'aria di 0,3 mm, per questo il portapenne gira anche a vite stretta.</p><p>Il diametro parte da 56 mm, perché sotto non ci starebbe la testa della vite (Ø47); il massimo dipende dai moduli sui fianchi e dalla base.</p><p><b>Fino a 70 mm</b> i portapenne sono intercambiabili sulla stessa base. <b>Oltre</b>, la filettatura si sposta in avanti per non toccare il montante: la base va scaricata con lo stesso diametro di portapenne impostato (è scritto nel nome del file).</p>"
    },
    {
     "title": "Montante e base: perché le viti",
     "html": "<p>Con il solo incastro il montante tiene finché il peso lo schiaccia sulla base. Il piede appoggia su 60 mm in profondità (da X −31,2 a +28,6), e con le sole cuffie appese (circa 285 g, senza controller) il peso cade a X 47 mm, 19 mm dietro il bordo: il davanti tende ad alzarsi. Una mano che spinge 10 N sul gancio fa 0,79 N·m. Il tenone, profondo solo 5 mm, regge quella rotazione solo se non ha gioco: ogni 0,1 mm di gioco lascia alzare il davanti di 1,2 mm. E se si solleva lo stand dal montante, la base resta attaccata solo per attrito.</p><p>Le due viti stanno davanti al tenone, a X −24 e Y ±20 mm, dove la base è piena per tutti gli 8 mm e il piede del montante è pieno: 5,3 mm di plastica davanti al foro guida, 12,5 mm di lato, 3,1 mm fra la svasatura e la sede. Lavorano a 52 mm dal bordo posteriore, quindi con 10 N sul gancio tirano circa 8 N ciascuna. Il tenone resta a fare da guida e da spina contro gli spostamenti. È 2 mm più stretto del montante su ogni lato, così la spalla copre i bordi della sede e fra piede e base non si vede nessuna fessura.</p><svg viewBox='0 0 420 210' role='img' aria-label='Sezione del fissaggio fra base e montante, quote in mm' style='width:100%;height:auto'><rect width='420' height='210' fill='#fff'/><path d='M30 120 L150 120 L150 160 L200 160 L200 120 L380 120 L380 200 L30 200 Z' fill='#cfe3dc'/><path d='M70 20 L70 120 L152 120 L152 158 L198 158 L198 120 L330 120 C300 80 260 40 230 20 Z' fill='#d3d8e8'/><rect x='96' y='40' width='16' height='80' fill='#fff' stroke='#5b6b9a'/><path d='M98 200 L98 130 L110 130 L110 200' fill='none' stroke='#1b1f27' stroke-width='2'/><path d='M88 200 L120 200 L110 186 L98 186 Z' fill='#9aa3ad'/><path d='M100 130 L100 60 L108 60 L108 130 Z' fill='#9aa3ad'/><text x='300' y='192' font-size='12' fill='#1b1f27' font-weight='700'>P01 · 8 mm</text><text x='232' y='60' font-size='12' fill='#1b1f27' font-weight='700'>P02 · piede</text><text x='120' y='70' font-size='11' fill='#1b1f27'>foro guida Ø3,3 × 16</text><text x='124' y='186' font-size='11' fill='#1b1f27'>vite 4 × 20 svasata</text><text x='206' y='150' font-size='11' fill='#1b1f27'>tenone 5 mm · gioco 0,1</text></svg>"
    },
    {
-    "title": "Moduli sui fianchi: guida e appoggio",
-    "html": "<p>Fra la base e il controller ci sono 154 mm: un telecomando da 150,7 mm in piedi ci starebbe, ma non si potrebbe sfilare. Per questo la tasca è inclinata di 20° verso l'esterno: la cima del telecomando finisce 19,6 mm fuori dall'impugnatura del controller e si estrae tirandolo lungo il suo asse, lontano dal montante.</p><p>La guida è verticale e chiusa in basso. Il modulo scende finché appoggia sulla base; la lingua si ferma 0,5 mm sopra la battuta, a 18 mm dalla base, così il peso va sul piano, e la coda di rondine lo tiene contro il fianco anche con il telecomando che spinge in fuori. In alto la guida esce dal bordo anteriore del montante, dove questo arretra: è da lì che entra la lingua. Mentre scende il modulo passa sotto l'impugnatura del controller, per questo il controller va tolto quando si monta o si sposta il modulo.</p><p>Le guide sono una per fianco a X −17: su +Y va il porta-telecomando, su −Y il porta-FreeBuds.</p>"
+    "title": "Moduli sui fianchi",
+    "html": "<p>Le due guide sono uguali e ogni modulo va su entrambi i lati. Il modulo scende finché appoggia sulla base; la coda di rondine lo tiene contro il montante. In alto la guida esce dal bordo anteriore del montante: è da lì che entra la lingua.</p><p>Tutte le combinazioni sono state controllate sul modello: fra un modulo con il suo oggetto e quello che c'è davanti o dietro restano almeno 1,7 mm.</p>"
    },
    {
     "title": "Il porta-FreeBuds",
-    "html": "<p>La custodia delle FreeBuds 3 è un disco Ø60,9 × 21,8 mm (scheda Huawei). Prima stava in una culla dietro il montante, incastrata nella base, ma lì finiva sotto le cuffie appese. Ora sta sul fianco libero, in piedi con le facce parallele al montante: sporge 29 mm oltre il fianco e resta a 13,5 mm dal portapenne. La tasca è un cilindro Ø62 × 23 mm con il fondo 2 mm sopra la base: tiene la custodia per i 32 mm più bassi. <b>Le misure vengono dalla scheda del produttore: controllale sulla custodia reale.</b> Se non ci sta si ristampa solo il modulo.</p>"
+    "html": "<p>La custodia delle FreeBuds 3 è un disco Ø60,9 × 21,8 mm (scheda Huawei). Prima stava in una culla dietro il montante, incastrata nella base, ma lì finiva sotto le cuffie appese. Ora sta sul fianco libero, in piedi con le facce parallele al montante: sporge 29 mm oltre il fianco e resta a 13,5 mm dal portapenne. La tasca è un cilindro Ø62 × 23 mm con il fondo 2 mm sopra la base: tiene la custodia per i 32 mm più bassi. <b>Le misure vengono dalla scheda del produttore: controllale sulla custodia reale.</b> Se non ci sta si ristampa solo il modulo.</p>",
+    "when": [
+     {
+      "sinistra": [
+       "freebuds"
+      ]
+     },
+     {
+      "destra": [
+       "freebuds"
+      ]
+     },
+     {
+      "centro": [
+       "freebuds"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "I tre telecomandi",
+    "when": [
+     {
+      "sinistra": [
+       "tre"
+      ]
+     },
+     {
+      "destra": [
+       "tre"
+      ]
+     },
+     {
+      "centro": [
+       "tre"
+      ]
+     }
+    ],
+    "html": "<table><tr><th>Telecomando</th><th>Misura</th><th>Tasca</th></tr><tr><td>Sky</td><td>49 × 27,5 mm</td><td>51,5 × 30 mm</td></tr><tr><td>Fire TV</td><td>38 × 18,1 mm</td><td>40,5 × 20,6 mm</td></tr><tr><td>Terzo</td><td>37,5 × 14,3 mm</td><td>40 × 16,8 mm</td></tr></table><p>Sky e Fire TV sono misurati col calibro. Il terzo ha le misure del telecomando già usato nello stand: <b>controllale se è un altro</b>.</p>"
+   },
+   {
+    "title": "Il vano regolabile",
+    "when": [
+     {
+      "sinistra": [
+       "regolabile"
+      ]
+     },
+     {
+      "destra": [
+       "regolabile"
+      ]
+     },
+     {
+      "centro": [
+       "regolabile"
+      ]
+     }
+    ],
+    "html": "<p><b>Spessore</b> (mm): 8 · 13 · 18 · 23 · 28 · 33 · 38.<br><b>Larghezza</b> fra due paratie corte (mm): 9,6 · 15,6 · 21,6 · 27,6 · 33,6 · 39,6 · 45,6 · 51,6 · 57,6 · 63,6 · 69,6 · 82.</p><p>Scegli la misura appena sopra quella dell'oggetto. Le paratie corte servono anche a dividere il vano in scomparti. Un oggetto molto alto e largo può arrivare vicino alle cuffie.</p>"
+   },
+   {
+    "title": "Gli occhiali",
+    "when": {
+     "davanti": "occhiali"
+    },
+    "html": "<p>La culla è pensata per occhiali <b>piegati</b>: aperti, le aste finirebbero contro le cuffie. Lo spessore utile è 46 mm; le montature sportive molto avvolgenti vanno misurate prima. Quelli disegnati sono 56□16 con aste da 145.</p>"
    }
   ]
  },
@@ -512,15 +3132,571 @@
    {
     "label": "Misure e verifiche",
     "href": "dati/geometria.json"
+   },
+   {
+    "label": "File Blender con occhiali e vani",
+    "href": "blender/Stand_Occhiali.blend"
+   },
+   {
+    "label": "Misure, verifiche e incroci fra i moduli",
+    "href": "dati/geometria_occhiali.json"
    }
   ]
  },
- "footer_html": "Creata il 25 ottobre 2026, rivista il 31 ottobre 2026. Guida offline: aprire questo file dalla cartella del progetto.",
+ "footer_html": "Creata il 25 ottobre 2026, rivista il 22 dicembre 2026. Guida offline: aprire questo file dalla cartella del progetto.",
  "accessories": {
-  "file": "dati/accessori.json",
+  "file": "dati/accessori_guida.json",
   "label": "Accessori",
-  "attach": "P02",
+  "attach": "P03",
   "color": "#41454c",
-  "tip": "Controller, cuffie, penne, telecomando e custodia FreeBuds: solo per vedere gli ingombri"
+  "tip": "Controller, occhiali, cuffie, penne, telecomandi e custodia: solo per vedere gli ingombri"
+ },
+ "configurations": {
+  "eyebrow": "00 / Componi",
+  "h2": "Che cosa ci metti?",
+  "intro_html": "Sinistra e destra guardando lo stand dal davanti.",
+  "choices": [
+   {
+    "key": "davanti",
+    "label": "In alto",
+    "default": "occhiali",
+    "options": [
+     {
+      "id": "occhiali",
+      "label": "Occhiali",
+      "detail": "culla per occhiali piegati",
+      "parts": [
+       "P02O",
+       "P06"
+      ]
+     },
+     {
+      "id": "controller",
+      "label": "Controller",
+      "detail": "braccio per un controller PS5",
+      "parts": [
+       "P02"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "centro",
+    "label": "Davanti",
+    "default": "penne",
+    "options": [
+     {
+      "id": "penne",
+      "label": "Portapenne",
+      "detail": "largo quanto vuoi, può girare",
+      "parts": [
+       "P03"
+      ]
+     },
+     {
+      "id": "telecomando",
+      "label": "Un telecomando",
+      "detail": "37,5 × 14,3 mm, sull'attacco frontale",
+      "parts": [
+       "P13",
+       "P04F"
+      ]
+     },
+     {
+      "id": "tre",
+      "label": "Tre telecomandi",
+      "detail": "su misura, sull'attacco frontale",
+      "parts": [
+       "P13",
+       "P10F"
+      ]
+     },
+     {
+      "id": "regolabile",
+      "label": "Vano regolabile",
+      "detail": "paratie da spostare, sull'attacco frontale",
+      "parts": [
+       "P13",
+       "P07F",
+       "P08F",
+       "P09F1",
+       "P09F2"
+      ]
+     },
+     {
+      "id": "freebuds",
+      "label": "FreeBuds 3",
+      "detail": "custodia in piedi, sull'attacco frontale",
+      "parts": [
+       "P13",
+       "P05F"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "sinistra",
+    "label": "Sinistra",
+    "default": "tre",
+    "options": [
+     {
+      "id": "tre",
+      "label": "Tre telecomandi",
+      "detail": "Sky, Fire TV e un terzo, su misura",
+      "parts": [
+       "P10S"
+      ]
+     },
+     {
+      "id": "regolabile",
+      "label": "Vano regolabile",
+      "detail": "paratie da spostare: telefono, custodie, altro",
+      "parts": [
+       "P07S",
+       "P08S",
+       "P09S1",
+       "P09S2"
+      ]
+     },
+     {
+      "id": "telecomando",
+      "label": "Un telecomando",
+      "detail": "37,5 × 14,3 mm",
+      "parts": [
+       "P04S"
+      ]
+     },
+     {
+      "id": "freebuds",
+      "label": "FreeBuds 3",
+      "detail": "custodia in piedi",
+      "parts": [
+       "P05S"
+      ]
+     },
+     {
+      "id": "penne",
+      "label": "Portapenne",
+      "detail": "da fianco, inclinato verso l'esterno",
+      "parts": [
+       "P12S"
+      ]
+     },
+     {
+      "id": "niente",
+      "label": "Niente",
+      "detail": "fianco libero",
+      "parts": []
+     }
+    ]
+   },
+   {
+    "key": "destra",
+    "label": "Destra",
+    "default": "regolabile",
+    "options": [
+     {
+      "id": "tre",
+      "label": "Tre telecomandi",
+      "detail": "Sky, Fire TV e un terzo, su misura",
+      "parts": [
+       "P10D"
+      ]
+     },
+     {
+      "id": "regolabile",
+      "label": "Vano regolabile",
+      "detail": "paratie da spostare: telefono, custodie, altro",
+      "parts": [
+       "P07D",
+       "P08D",
+       "P09D1",
+       "P09D2"
+      ]
+     },
+     {
+      "id": "telecomando",
+      "label": "Un telecomando",
+      "detail": "37,5 × 14,3 mm",
+      "parts": [
+       "P04D"
+      ]
+     },
+     {
+      "id": "freebuds",
+      "label": "FreeBuds 3",
+      "detail": "custodia in piedi",
+      "parts": [
+       "P05D"
+      ]
+     },
+     {
+      "id": "penne",
+      "label": "Portapenne",
+      "detail": "da fianco, inclinato verso l'esterno",
+      "parts": [
+       "P12D"
+      ]
+     },
+     {
+      "id": "niente",
+      "label": "Niente",
+      "detail": "fianco libero",
+      "parts": []
+     }
+    ]
+   }
+  ],
+  "switches": [
+   {
+    "key": "fori_penne",
+    "label": "Fori",
+    "default": true,
+    "parts": [
+     "P03"
+    ],
+    "at": {
+     "size": "P03"
+    }
+   },
+   {
+    "key": "fori_treS",
+    "label": "Fori",
+    "default": false,
+    "parts": [
+     "P10S"
+    ],
+    "at": {
+     "choice": "sinistra"
+    }
+   },
+   {
+    "key": "fori_treD",
+    "label": "Fori",
+    "default": false,
+    "parts": [
+     "P10D"
+    ],
+    "at": {
+     "choice": "destra"
+    }
+   },
+   {
+    "key": "fori_treF",
+    "label": "Fori",
+    "default": false,
+    "parts": [
+     "P10F"
+    ],
+    "at": {
+     "choice": "centro"
+    }
+   },
+   {
+    "key": "fori_fiancoS",
+    "label": "Fori",
+    "default": true,
+    "parts": [
+     "P12S"
+    ],
+    "at": {
+     "choice": "sinistra"
+    }
+   },
+   {
+    "key": "fori_fiancoD",
+    "label": "Fori",
+    "default": true,
+    "parts": [
+     "P12D"
+    ],
+    "at": {
+     "choice": "destra"
+    }
+   }
+  ],
+  "warnings": [
+   {
+    "when": {
+     "centro": "freebuds",
+     "sinistra": "regolabile"
+    },
+    "text": "Davanti il porta-FreeBuds e a sinistra il vano regolabile si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "freebuds",
+     "destra": "regolabile"
+    },
+    "text": "Davanti il porta-FreeBuds e a destra il vano regolabile si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "freebuds",
+     "sinistra": "tre"
+    },
+    "text": "Davanti il porta-FreeBuds e a sinistra il porta-telecomandi si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "freebuds",
+     "destra": "tre"
+    },
+    "text": "Davanti il porta-FreeBuds e a destra il porta-telecomandi si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "regolabile",
+     "sinistra": "freebuds"
+    },
+    "text": "Davanti il vano regolabile e a sinistra il porta-FreeBuds si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "regolabile",
+     "destra": "freebuds"
+    },
+    "text": "Davanti il vano regolabile e a destra il porta-FreeBuds si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "regolabile",
+     "sinistra": "regolabile"
+    },
+    "text": "Davanti il vano regolabile e a sinistra il vano regolabile si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "regolabile",
+     "destra": "regolabile"
+    },
+    "text": "Davanti il vano regolabile e a destra il vano regolabile si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "regolabile",
+     "sinistra": "tre"
+    },
+    "text": "Davanti il vano regolabile e a sinistra il porta-telecomandi si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "regolabile",
+     "destra": "tre"
+    },
+    "text": "Davanti il vano regolabile e a destra il porta-telecomandi si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "tre",
+     "sinistra": "freebuds"
+    },
+    "text": "Davanti il porta-telecomandi e a sinistra il porta-FreeBuds si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "tre",
+     "destra": "freebuds"
+    },
+    "text": "Davanti il porta-telecomandi e a destra il porta-FreeBuds si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "tre",
+     "sinistra": "regolabile"
+    },
+    "text": "Davanti il porta-telecomandi e a sinistra il vano regolabile si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "tre",
+     "destra": "regolabile"
+    },
+    "text": "Davanti il porta-telecomandi e a destra il vano regolabile si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "tre",
+     "sinistra": "tre"
+    },
+    "text": "Davanti il porta-telecomandi e a sinistra il porta-telecomandi si toccano: cambiane uno."
+   },
+   {
+    "when": {
+     "centro": "tre",
+     "destra": "tre"
+    },
+    "text": "Davanti il porta-telecomandi e a destra il porta-telecomandi si toccano: cambiane uno."
+   }
+  ],
+  "sizes": [
+   {
+    "part": "P01",
+    "label": "Diametro base",
+    "default": 240,
+    "detail": "La Kobra S1 arriva a 250.",
+    "need": [
+     {
+      "when": [
+       {
+        "sinistra": [
+         "tre"
+        ]
+       },
+       {
+        "destra": [
+         "tre"
+        ]
+       },
+       {
+        "centro": [
+         "tre"
+        ]
+       }
+      ],
+      "min": 202
+     },
+     {
+      "when": [
+       {
+        "sinistra": [
+         "regolabile"
+        ]
+       },
+       {
+        "destra": [
+         "regolabile"
+        ]
+       },
+       {
+        "centro": [
+         "regolabile"
+        ]
+       }
+      ],
+      "min": 206
+     },
+     {
+      "when": {
+       "centro": "telecomando"
+      },
+      "min": 152
+     },
+     {
+      "when": {
+       "centro": "freebuds"
+      },
+      "min": 176
+     },
+     {
+      "when": {
+       "centro": "regolabile"
+      },
+      "min": 214
+     },
+     {
+      "when": {
+       "centro": "tre"
+      },
+      "min": 220
+     }
+    ],
+    "small": "Troppo piccola: qualcosa sporge dal bordo."
+   },
+   {
+    "part": "P03",
+    "label": "Diametro portapenne",
+    "default": 64,
+    "detail": "La vite è sempre la stessa.",
+    "max_by": [
+     {
+      "when": {
+       "sinistra": "telecomando"
+      },
+      "max": 100,
+      "why": "a sinistra c'è il porta-telecomando"
+     },
+     {
+      "when": {
+       "sinistra": "freebuds"
+      },
+      "max": 100,
+      "why": "a sinistra c'è il porta-FreeBuds"
+     },
+     {
+      "when": {
+       "sinistra": "regolabile"
+      },
+      "max": 72,
+      "why": "a sinistra c'è il vano regolabile"
+     },
+     {
+      "when": {
+       "sinistra": "tre"
+      },
+      "max": 70,
+      "why": "a sinistra c'è il porta-telecomandi"
+     },
+     {
+      "when": {
+       "sinistra": "penne"
+      },
+      "max": 100,
+      "why": "a sinistra c'è il portapenne da fianco"
+     },
+     {
+      "when": {
+       "destra": "telecomando"
+      },
+      "max": 100,
+      "why": "a destra c'è il porta-telecomando"
+     },
+     {
+      "when": {
+       "destra": "freebuds"
+      },
+      "max": 100,
+      "why": "a destra c'è il porta-FreeBuds"
+     },
+     {
+      "when": {
+       "destra": "regolabile"
+      },
+      "max": 72,
+      "why": "a destra c'è il vano regolabile"
+     },
+     {
+      "when": {
+       "destra": "tre"
+      },
+      "max": 70,
+      "why": "a destra c'è il porta-telecomandi"
+     },
+     {
+      "when": {
+       "destra": "penne"
+      },
+      "max": 100,
+      "why": "a destra c'è il portapenne da fianco"
+     },
+     {
+      "of": "P01",
+      "mul": 0.5,
+      "add": -39,
+      "why": "per andare oltre allarga la base"
+     }
+    ],
+    "shift": {
+     "beyond": 70,
+     "by": 0.5,
+     "parts": [
+      "P03",
+      "P11"
+     ],
+     "slide": "P01",
+     "name": "portapenne"
+    }
+   }
+  ]
  }
 }

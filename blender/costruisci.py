@@ -256,6 +256,7 @@ def female_r(t, z):
     r = thread_r(t, z, TH_R, BASE_TOP) + TH_GAP                  # stessa fase della vite
     return max(r, TH_R + TH_GAP + 0.3 - (BASE_TOP - z))          # invito a 45° alla bocca
 sock = radial_solid(female_r, BASE_TOP - TH_RECESS, BASE_TOP + 1.0, TH_X, TH_Y, "madrevite", C_STAMPA)
+base_piena = base.data.copy()            # senza madrevite: costruisci_occhiali.py la mette più avanti
 boolean(base, sock, 'DIFFERENCE')
 
 def rounded_rect(x0, x1, y0, y1, r, n=6):
@@ -474,8 +475,12 @@ boolean(fbm, box(DT_X - FB_NOTCH, DT_X + FB_NOTCH, fb_y1 - 0.5, fb_y1 + FB_WALL 
                  "intaglio_alto", C_STAMPA), 'DIFFERENCE')
 # smusso di 0,8 mm sugli spigoli alti
 bm = bmesh.new(); bm.from_mesh(fbm.data)
-edges = [e for e in bm.edges if all(abs(v.co.z - (BASE_TOP + FB_TOP)) < 1e-3 for v in e.verts)
-         and abs(e.verts[0].co.x - e.verts[1].co.x) + abs(e.verts[0].co.y - e.verts[1].co.y) > 2.0]
+# (tutto il contorno del piano alto, anche i tratti corti degli angoli tondi: saltandoli lo smusso
+# usciva di sbieco e le facce si attraversavano)
+bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+bmesh.ops.dissolve_limit(bm, angle_limit=0.001, verts=bm.verts, edges=bm.edges)
+on_top = {f for f in bm.faces if all(abs(v.co.z - (BASE_TOP + FB_TOP)) < 1e-3 for v in f.verts)}
+edges = [e for e in bm.edges if sum(f in on_top for f in e.link_faces) == 1]
 bmesh.ops.bevel(bm, geom=edges, offset=0.8, segments=1, affect='EDGES')
 bm.to_mesh(fbm.data); bm.free()
 boolean(fbm, tongue(BASE_TOP + FB_TOP - 1.0), 'UNION')
